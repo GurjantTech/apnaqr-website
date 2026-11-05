@@ -20,6 +20,10 @@ index.html              Home: QR generator first, then the Apna QR app, our apps
 create/index.html       Standalone QR generator
 privacy.html            Privacy policy (link this in Play Console)
 terms.html              Terms of use
+about.html              About page
+contact.html            Contact page
+guides/index.html       Guides list
+guides/<slug>/index.html  One article per folder (clean URLs like /guides/how-to-make-a-wifi-qr-code/)
 404.html                Not-found page (GitHub Pages serves it automatically)
 assets/css/styles.css   Design tokens (light/dark) + all components
 assets/js/main.js       Theme toggle, nav, scroll reveal, magnetic buttons, confetti
@@ -31,6 +35,10 @@ CNAME, .nojekyll, ads.txt, app-ads.txt, robots.txt, sitemap.xml, manifest.webman
 ```
 
 The generator markup appears in both `index.html` and `create/index.html`, between `<!-- GENERATOR:START -->` and `<!-- GENERATOR:END -->`. If you change one copy, change the other too.
+
+## Guides
+
+Articles live in `guides/<slug>/index.html` and copy the header and footer of `privacy.html`. To add one, copy an existing article folder, change the `<title>`, description, canonical URL, JSON-LD, heading and body, then add a card to `guides/index.html` and a `<url>` to `sitemap.xml`. Write original, useful text (600+ words); AdSense rejects thin or copied content.
 
 ## Our apps
 

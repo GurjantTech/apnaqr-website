@@ -642,3 +642,15 @@ main > * + * { margin-top: var(--section-gap); }
   .ad-demo { width: min(100%, 728px); height: 90px; }
   .ad-demo__size::before { content: attr(data-desktop) " px"; }
 }
+
+/* ---------- Guides ---------- */
+.guide-list { display: grid; gap: var(--space-4); padding-top: var(--space-7); }
+.section .guide-list { padding-top: 0; }
+.guide-card a { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--outline-variant); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
+.guide-card a:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant)); transform: translateY(-2px); }
+.guide-card h2, .guide-card h3 { font-size: 1.25rem; line-height: 1.3; }
+.guide-card p { color: var(--text-2); }
+.guide-card__meta { font-size: 14px; font-weight: 600; color: var(--primary); }
+.guide-more { margin-top: var(--space-5); text-align: center; font-weight: 600; }
+.page-head .kicker a { color: inherit; text-decoration: none; }
+.page-head .article-meta { font-size: 15px; }
