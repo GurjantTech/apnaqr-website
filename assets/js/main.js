@@ -77,6 +77,9 @@
     });
   }
 
+  // The website no longer keeps a QR history; delete any list saved by an earlier version.
+  try { localStorage.removeItem('apnaqr-history'); } catch (e) { /* storage unavailable */ }
+
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------- Scroll reveal ---------- */
@@ -166,5 +169,69 @@
     })(start);
   }
 
-  window.ApnaQR = { loadScript: loadScript, confetti: confetti, reduceMotion: reduceMotion };
+  /* ---------- App prompt after free web exports ----------
+     Each browser session gets FREE_PER_SESSION downloads / prints / shares on the web. After that, every
+     export first shows the Apna QR app (where the same feature is free without limits).
+     HARD_LIMIT = true blocks further web exports; false lets people continue on the web. */
+  var FREE_PER_SESSION = 2;
+  var HARD_LIMIT = false;
+  var EXPORTS_KEY = 'apnaqr-exports';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dexport_limit';
+  var memCount = 0; // fallback when sessionStorage is blocked
+
+  function exportsUsed() {
+    try { return parseInt(sessionStorage.getItem(EXPORTS_KEY), 10) || 0; } catch (e) { return memCount; }
+  }
+  function countExport() {
+    memCount = exportsUsed() + 1;
+    try { sessionStorage.setItem(EXPORTS_KEY, String(memCount)); } catch (e) { /* use memCount */ }
+  }
+
+  var dialog = null, resolveDialog = null;
+  function buildDialog() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'app-gate';
+    dialog.setAttribute('aria-labelledby', 'app-gate-title');
+    dialog.innerHTML =
+      '<form method="dialog" class="app-gate__inner">' +
+      '<button class="icon-btn app-gate__close" value="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-x"/></svg></button>' +
+      '<img class="app-gate__icon" src="/assets/img/app-icon.webp" width="72" height="72" alt="">' +
+      '<h2 id="app-gate-title" data-gate-title></h2>' +
+      '<p class="app-gate__sub" data-gate-sub></p>' +
+      '<ul class="app-gate__points">' +
+      '<li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>Unlimited downloads, prints and shares</li>' +
+      '<li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>Fast scanner with flash, history and backups</li>' +
+      '<li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>Business QR Kit, Print Studio, Bulk create and Batch scan</li>' +
+      '<li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>Works offline, in 6 languages, no sign-up</li>' +
+      '</ul>' +
+      '<a class="btn btn--grad app-gate__cta" href="' + PLAY_URL + '" rel="noopener" target="_blank" data-gate-app>' +
+      '<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-play"/></svg>Get the free app</a>' +
+      '<button class="btn btn--ghost btn--sm" value="continue" data-gate-continue>Continue on the web</button>' +
+      '</form>';
+    document.body.appendChild(dialog);
+    dialog.addEventListener('close', function () {
+      var ok = dialog.returnValue === 'continue' && !HARD_LIMIT;
+      if (resolveDialog) { var r = resolveDialog; resolveDialog = null; r(ok); }
+    });
+    dialog.querySelector('[data-gate-app]').addEventListener('click', function () { dialog.close('app'); });
+  }
+
+  /** Call before a download / print / share. Resolves true to go ahead, false if the visitor went to the app. */
+  function gate(feature) {
+    if (exportsUsed() < FREE_PER_SESSION) { countExport(); return Promise.resolve(true); }
+    if (!dialog) buildDialog();
+    dialog.querySelector('[data-gate-title]').textContent = 'Keep going in the free Apna QR app';
+    dialog.querySelector('[data-gate-sub]').textContent = 'You have used your ' + FREE_PER_SESSION + ' free web downloads for this visit. ' +
+      'In the Android app, ' + (feature || 'this') + ' is free with no limits.';
+    dialog.querySelector('[data-gate-continue]').hidden = HARD_LIMIT;
+    if (resolveDialog) resolveDialog(false);
+    return new Promise(function (resolve) {
+      resolveDialog = function (ok) { if (ok) countExport(); resolve(ok); };
+      dialog.returnValue = '';
+      if (dialog.showModal) dialog.showModal(); else { dialog.setAttribute('open', ''); }
+      dialog.querySelector('[data-gate-app]').focus();
+    });
+  }
+
+  window.ApnaQR = { loadScript: loadScript, confetti: confetti, reduceMotion: reduceMotion, gate: gate };
 })();

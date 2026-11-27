@@ -19,6 +19,10 @@
   var logoRemove = host.querySelector('[data-logo-remove]');
   var logoLabel = host.querySelector('[data-logo-label]');
   var geoBtn = host.querySelector('[data-geo]');
+  var frameEl = host.querySelector('[data-frame]');
+  var frameLabel = host.querySelector('[data-frame-label]');
+  var frameOpts = host.querySelector('[data-frame-opts]');
+  var frameTextField = host.querySelector('[data-frame-text-field]');
 
   /* ---------- Payload builders (ported from QrPayloadBuilder.kt) ---------- */
   // Java's URLEncoder + replace("+", "%20"): also escapes ! ' ( ) ~ which encodeURIComponent leaves alone.
@@ -103,19 +107,40 @@
         throw new Error('Add a latitude (−90 to 90) and longitude (−180 to 180).');
       }
       return 'geo:' + lat + ',' + lng + (blank(v.geoLabel) ? '' : '?q=' + lat + ',' + lng + '(' + enc(v.geoLabel) + ')');
+    },
+    // Social: a pasted profile link is kept; a handle becomes the platform's profile URL (GeneratorViewModel.kt).
+    social: function (v) {
+      var h = v.handle.trim();
+      if (!h) throw new Error('Add a username or profile link.');
+      if (h.indexOf('://') !== -1 || h.indexOf('www.') === 0 || h.indexOf('/') !== -1) return build.url({ url: h });
+      return v.platform + h.replace(/^@+/, '');
+    },
+    // Event: iCalendar VEVENT with local times, same as QrPayloadBuilder.event().
+    event: function (v) {
+      if (blank(v.evTitle)) throw new Error('Add the event name.');
+      if (!v.evStart) throw new Error('Pick when the event starts.');
+      if (v.evEnd && v.evEnd <= v.evStart) throw new Error('End must be after the start.');
+      var s = 'BEGIN:VEVENT\nSUMMARY:' + escV(v.evTitle.trim()) + '\nDTSTART:' + ical(v.evStart) + '\n';
+      if (v.evEnd) s += 'DTEND:' + ical(v.evEnd) + '\n';
+      if (!blank(v.evLocation)) s += 'LOCATION:' + escV(v.evLocation.trim()) + '\n';
+      if (!blank(v.evNotes)) s += 'DESCRIPTION:' + escV(v.evNotes.trim()) + '\n';
+      return s + 'END:VEVENT';
     }
   };
 
+  // "2026-11-27T18:30" (datetime-local) -> "20261127T183000" (iCalendar local time)
+  function ical(dt) { var d = dt.replace(/[-:]/g, ''); return (d + '00').slice(0, 15); }
+
   /* ---------- Templates (same as QrTemplates in the app) ---------- */
   var TEMPLATES = {
-    brand:    { fg: '#2D67E8', bg: '#FFFFFF', eye: '#0A1F66', dot: 'classy-rounded', eyeStyle: 'rounded', logo: true },
-    classic:  { fg: '#111827', bg: '#FFFFFF', dot: 'square', eyeStyle: 'square' },
-    ocean:    { fg: '#1E3A8A', g2: '#2D67E8', bg: '#FFFFFF', eye: '#1E3A8A', dot: 'classy-rounded', eyeStyle: 'rounded' },
-    sunset:   { fg: '#B91C1C', g2: '#C2410C', bg: '#FFFBF5', eye: '#9A3412', dot: 'dots', eyeStyle: 'circle' },
-    forest:   { fg: '#065F46', g2: '#047857', bg: '#F0FDF4', dot: 'rounded', eyeStyle: 'rounded' },
-    royal:    { fg: '#4C1D95', g2: '#7C3AED', bg: '#FFFFFF', eye: '#4C1D95', dot: 'classy-rounded', eyeStyle: 'circle', logo: true },
-    midnight: { fg: '#0F172A', bg: '#FFFFFF', eye: '#2D67E8', dot: 'dots', eyeStyle: 'rounded' },
-    candy:    { fg: '#BE185D', g2: '#7E22CE', bg: '#FFF7FB', dot: 'rounded', eyeStyle: 'circle' }
+    brand:    { fg: '#2D67E8', bg: '#FFFFFF', eye: '#0A1F66', dot: 'classy-rounded', eyeStyle: 'rounded', logo: true, frame: 'bottom', frameColor: '#2D67E8' },
+    classic:  { fg: '#111827', bg: '#FFFFFF', dot: 'square', eyeStyle: 'square', frame: 'none' },
+    ocean:    { fg: '#1E3A8A', g2: '#2D67E8', bg: '#FFFFFF', eye: '#1E3A8A', dot: 'classy-rounded', eyeStyle: 'rounded', frame: 'bottom', frameColor: '#2D67E8' },
+    sunset:   { fg: '#B91C1C', g2: '#C2410C', bg: '#FFFBF5', eye: '#9A3412', dot: 'dots', eyeStyle: 'circle', frame: 'border', frameColor: '#EA580C' },
+    forest:   { fg: '#065F46', g2: '#047857', bg: '#F0FDF4', dot: 'rounded', eyeStyle: 'rounded', frame: 'top', frameColor: '#059669' },
+    royal:    { fg: '#4C1D95', g2: '#7C3AED', bg: '#FFFFFF', eye: '#4C1D95', dot: 'classy-rounded', eyeStyle: 'circle', logo: true, frame: 'bottom', frameColor: '#6D28D9' },
+    midnight: { fg: '#0F172A', bg: '#FFFFFF', eye: '#2D67E8', dot: 'dots', eyeStyle: 'rounded', frame: 'bottom', frameColor: '#0F172A' },
+    candy:    { fg: '#BE185D', g2: '#7E22CE', bg: '#FFF7FB', dot: 'rounded', eyeStyle: 'circle', frame: 'border', frameColor: '#DB2777' }
   };
 
   var EYES = {
@@ -165,8 +190,82 @@
       bg: val('bg'),
       dot: radio('dot'),
       eyeStyle: radio('eye'),
-      logo: userLogo || (templateLogo ? APP_LOGO : null)
+      logo: userLogo || (templateLogo ? APP_LOGO : null),
+      frame: radio('frame') || 'none',
+      frameColor: val('frameColor'),
+      frameText: val('frameText').trim()
     };
+  }
+
+  /* ---------- Frame (QrRenderer.kt geometry: 4.5% padding, 16% label band, 6% corner radius) ---------- */
+  function inkOn(hex) { return lum(hex) > 0.5 ? '#000000' : '#FFFFFF'; }
+
+  function syncFrame() {
+    var s = styleState();
+    var framed = s.frame !== 'none';
+    frameEl.className = 'qr-frame' + (framed ? ' is-framed qr-frame--' + s.frame : '');
+    frameEl.style.setProperty('--frame', s.frameColor);
+    frameEl.style.setProperty('--frame-ink', inkOn(s.frameColor));
+    frameLabel.textContent = s.frameText;
+    frameOpts.hidden = !framed;
+    frameTextField.hidden = s.frame === 'border';
+  }
+
+  function frameGeometry(s, side) {
+    var framed = s.frame !== 'none';
+    var labelled = (s.frame === 'top' || s.frame === 'bottom') && !!s.frameText;
+    var W = framed ? Math.round(side / 0.91) : side;
+    var pad = framed ? Math.round((W - side) / 2) : 0;
+    var labelH = labelled ? Math.round(W * 0.16) : 0;
+    return { W: W, H: W + labelH, pad: pad, labelH: labelH, side: side, top: pad + (s.frame === 'top' ? labelH : 0), r: W * 0.06 };
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+
+  // Draws the QR image (with its own quiet zone) into the frame and returns a PNG blob.
+  function framedPng(qrBlob, s) {
+    if (s.frame === 'none') return Promise.resolve(qrBlob);
+    return createImageBitmap(qrBlob).then(function (img) {
+      var g = frameGeometry(s, img.width);
+      var cv = document.createElement('canvas');
+      cv.width = g.W; cv.height = g.H;
+      var c = cv.getContext('2d');
+      c.fillStyle = s.frameColor; roundRect(c, 0, 0, g.W, g.H, g.r); c.fill();
+      c.save(); roundRect(c, g.pad, g.top, g.side, g.side, g.r * 0.7); c.clip();
+      c.drawImage(img, g.pad, g.top, g.side, g.side); c.restore();
+      if (g.labelH) {
+        var y = s.frame === 'top' ? g.labelH / 2 + g.pad / 2 : g.pad + g.side + g.labelH / 2 - g.pad / 2;
+        var fs = g.labelH * 0.42;
+        c.fillStyle = inkOn(s.frameColor); c.textAlign = 'center'; c.textBaseline = 'middle';
+        do { c.font = '700 ' + fs + 'px Inter, system-ui, sans-serif'; fs -= 2; } while (c.measureText(s.frameText).width > g.W - g.pad * 4 && fs > 10);
+        c.fillText(s.frameText, g.W / 2, y);
+      }
+      return new Promise(function (res) { cv.toBlob(res, 'image/png'); });
+    });
+  }
+
+  function xmlEsc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Nests the QR SVG inside a framed SVG so the download stays vector.
+  function framedSvg(svgText, s, side) {
+    if (s.frame === 'none') return svgText;
+    var g = frameGeometry(s, side);
+    var inner = svgText.replace(/^[\s\S]*?<svg/, '<svg').replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1')
+      .replace('<svg', '<svg x="' + g.pad + '" y="' + g.top + '" width="' + g.side + '" height="' + g.side + '"');
+    var label = '';
+    if (g.labelH) {
+      var y = s.frame === 'top' ? g.labelH / 2 + g.pad / 2 : g.pad + g.side + g.labelH / 2 - g.pad / 2;
+      var fs = Math.min(g.labelH * 0.42, (g.W - g.pad * 4) / Math.max(1, s.frameText.length * 0.68));
+      label = '<text x="' + g.W / 2 + '" y="' + y + '" fill="' + inkOn(s.frameColor) + '" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="700" font-size="' + fs.toFixed(1) +
+        '" letter-spacing="' + (fs * 0.08).toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + xmlEsc(s.frameText) + '</text>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + g.W + '" height="' + g.H + '" viewBox="0 0 ' + g.W + ' ' + g.H + '">' +
+      '<defs><clipPath id="apnaqr-card"><rect x="' + g.pad + '" y="' + g.top + '" width="' + g.side + '" height="' + g.side + '" rx="' + (g.r * 0.7).toFixed(1) + '"/></clipPath></defs>' +
+      '<rect width="' + g.W + '" height="' + g.H + '" rx="' + g.r.toFixed(1) + '" fill="' + s.frameColor + '"/>' +
+      '<g clip-path="url(#apnaqr-card)">' + inner + '</g>' + label + '</svg>';
   }
 
   // qr-code-styling's bundled encoder keeps only the low byte of each char, which garbles
@@ -266,6 +365,7 @@
     host.querySelectorAll('[data-grad-only]').forEach(function (n) { n.hidden = !gradient; });
     el('eyeColor').disabled = el('eyeMatch').checked;
     el('eyeColor').closest('.color').style.opacity = el('eyeMatch').checked ? '.5' : '';
+    syncFrame();
     var hasLogo = !!(userLogo || templateLogo);
     logoRemove.hidden = !hasLogo;
     logoLabel.textContent = userLogo ? 'Change logo' : 'Add your logo';
@@ -288,6 +388,8 @@
     el('eyeColor').value = t.eye || t.fg;
     setRadio('dot', t.dot);
     setRadio('eye', t.eyeStyle);
+    setRadio('frame', t.frame || 'none');
+    if (t.frameColor) el('frameColor').value = t.frameColor;
     templateLogo = !!t.logo;
     markTemplate(name);
     syncStyleControls();
@@ -301,7 +403,7 @@
   form.addEventListener('input', function (e) {
     var name = e.target.name;
     if (name === 'qr-type') showFields();
-    if (['fg1', 'fg2', 'eyeColor', 'bg', 'dot', 'eye', 'fill', 'eyeMatch'].indexOf(name) !== -1) markTemplate(null);
+    if (['fg1', 'fg2', 'eyeColor', 'bg', 'dot', 'eye', 'fill', 'eyeMatch', 'frame', 'frameColor'].indexOf(name) !== -1) markTemplate(null);
     syncStyleControls();
     queueRender();
   });
@@ -350,6 +452,25 @@
   }
 
   /* ---------- Export ---------- */
+  function gated(feature, fn, precheck) {
+    return function () {
+      var self = this, args = arguments;
+      if (precheck && !precheck()) return;
+      var g = window.ApnaQR && window.ApnaQR.gate;
+      if (!g) return fn.apply(self, args);
+      g(feature).then(function (ok) { if (ok) fn.apply(self, args); });
+    };
+  }
+  function canExport() { return !!(window.QRCodeStyling && lastPayload); }
+
+  function saveBlob(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
   function exporter(ext) {
     var o = options(lastPayload, styleState(), 1024, 48, ext === 'svg' ? 'svg' : 'canvas');
     return new window.QRCodeStyling(o);
@@ -362,31 +483,38 @@
   }
 
   downloadBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', gated('downloading QR codes', function () {
       if (!window.QRCodeStyling || !lastPayload) return;
       var ext = btn.getAttribute('data-download');
-      exporter(ext).download({ name: 'apnaqr-' + radio('qr-type'), extension: ext }).then(celebrate, function () {});
-    });
+      var s = styleState();
+      var name = 'apnaqr-' + radio('qr-type') + '.' + ext;
+      var qrExport = exporter(ext);
+      var job = ext === 'svg'
+        ? qrExport.getRawData('svg').then(function (b) { return b.text(); }).then(function (t) { return new Blob([framedSvg(t, s, 1024)], { type: 'image/svg+xml' }); })
+        : qrExport.getRawData('png').then(function (b) { return framedPng(b, s); });
+      job.then(function (blob) { saveBlob(blob, name); celebrate(); }, function () {});
+    }, canExport));
   });
 
   if (shareBtn && navigator.share && navigator.canShare) {
     shareBtn.hidden = false;
-    shareBtn.addEventListener('click', function () {
+    shareBtn.addEventListener('click', gated('sharing QR codes', function () {
       if (!window.QRCodeStyling || !lastPayload) return;
-      exporter('png').getRawData('png').then(function (blob) {
+      var s = styleState();
+      exporter('png').getRawData('png').then(function (b) { return framedPng(b, s); }).then(function (blob) {
         var file = new File([blob], 'apnaqr-' + radio('qr-type') + '.png', { type: 'image/png' });
         var data = navigator.canShare({ files: [file] })
           ? { files: [file], title: 'My QR code', text: 'Made with apnaqr.in' }
           : { title: 'Apna QR', text: 'Make your own QR at', url: 'https://apnaqr.in/create/' };
         return navigator.share(data);
       }).catch(function () { /* user cancelled */ });
-    });
+    }, canExport));
   }
 
   /* ---------- Boot ---------- */
   setBusy(true);
   showFields();
-  applyTemplate('brand');
+  applyTemplate('classic');
   render();
 
   function boot() {

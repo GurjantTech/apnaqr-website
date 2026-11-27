@@ -41,8 +41,8 @@
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="/#create">QR generator</a>
-      <a href="/#scanner">Scanner app</a>
-      <a href="/#apps">Our apps</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/#faq">FAQ</a>
     </nav>
@@ -131,7 +131,9 @@
       <p>Your history stays in the app's private storage, which other apps can't read. Data sent to Google services travels over encrypted connections. No method of storage or transmission is perfectly secure, but we keep what we collect to a minimum.</p>
 
       <h2>This website</h2>
-      <p>apnaqr.in has no accounts and no analytics. The QR maker runs entirely in your browser: what you type, the QR codes you make and any logo you add never leave your device, and we don't store QR content on any server. Fonts are loaded from Google Fonts, so Google receives your IP address when the page loads. Your light or dark theme choice is saved in your browser's local storage.</p>
+      <p>apnaqr.in has no accounts and no analytics. The QR maker and the other web tools (scanner, batch scan, bulk create, print studio and Business QR Kit) run entirely in your browser: what you type, the QR codes you make and any logo you add never leave your device, and we don't store QR content on any server. Fonts are loaded from Google Fonts, so Google receives your IP address when the page loads.</p>
+      <p><b>Camera and images on the website.</b> The web scanner asks for camera permission only after you tap “Start camera”. Camera frames and any image you pick, drop or paste are processed in your browser to find a QR code. They are never recorded, saved or uploaded.</p>
+      <p><b>Local storage.</b> Your browser's local storage keeps your light or dark theme choice and your Business QR Kit details and logo, so you can edit the poster later. The website does not keep a list of the QR codes you create or scan. This data stays on your device. You can remove it by clearing this site's data in your browser.</p>
 
       <h2 id="ads">Ads on this website (Google AdSense)</h2>
       <p>To keep the QR maker free, the home page and the QR maker page may show ads from Google AdSense. Ads appear only in boxes labelled “Advertisement”, never on this privacy policy, the terms or error pages. When ads are shown:</p>
@@ -139,7 +141,7 @@
         <li>Google and its partners, as third-party vendors, use cookies and similar technologies to serve ads based on your previous visits to this and other websites.</li>
         <li>They may collect your IP address, browser and device information, cookie or advertising identifiers, the pages you visit and how you interact with ads. They use this to show, measure and improve ads and to prevent fraud.</li>
         <li>Google's use of advertising cookies lets it and its partners serve ads based on your visits to apnaqr.in and other sites. We don't receive or store this data; Google processes it under its own <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a>.</li>
-        <li>The ad code never sees the content of the QR codes you create, because that content stays inside your browser.</li>
+        <li>The ad code never sees the content of the QR codes you create or scan, because that content stays inside your browser.</li>
       </ul>
       <p><b>Your choices.</b> If you are in the European Economic Area, the UK or Switzerland, you'll be asked for consent through a Google-certified consent message before cookies are used for personalised ads, and you can change your choice with the “Ad privacy choices” link in the footer. Anyone can turn off personalised ads in <a href="https://myadcenter.google.com/" rel="noopener">Google's My Ad Center</a>, opt out of other vendors' personalised ads at <a href="https://optout.aboutads.info/" rel="noopener">aboutads.info</a>, or block cookies in their browser settings. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a> and <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses cookies in advertising</a>.</p>
 
@@ -153,22 +155,64 @@
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
-      <p>Free QR code generator and the Apna QR app for Android.</p>
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
+        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
     </div>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="/create/">QR generator</a>
-      <a href="/guides/">Guides</a>
-      <a href="/#apps">Our apps</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#ads" data-ad-privacy hidden>Ad privacy choices</a>
-    </nav>
-    <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
   </div>
 </footer>
 <canvas class="confetti" data-confetti aria-hidden="true"></canvas>

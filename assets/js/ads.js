@@ -1,9 +1,12 @@
 /* Apna QR — Google AdSense banner slots.
    The mode is picked from the hostname, so nothing has to be toggled before deploying:
    - production (apnaqr.in, www.apnaqr.in): real AdSense units, adsbygoogle.js loaded once
-   - demo (localhost, 127.0.0.1, ::1, private LAN IPs): labelled placeholders, no request to Google
-   - anything else (github.io previews, file://, unknown hosts): slots stay hidden, no request
-   Never use AdMob (app) IDs here. */
+   - demo (localhost, 127.0.0.1, ::1, private LAN IPs): house ads, no request to Google
+     (add ?ads=placeholder to the URL to see the grey size placeholders instead)
+   - anything else (github.io previews, file://, unknown hosts): house ads, no request to Google
+   House ads promote our own apps (Docora, BrainBuzz). In production they fill a slot when AdSense
+   returns no ad ("unfilled", e.g. before the site is approved), when nothing has filled after
+   HOUSE_AFTER_MS, or when the AdSense script is blocked. They keep the slot's normal "Advertisement" label. Never use AdMob (app) IDs here. */
 (function () {
   'use strict';
 
@@ -16,6 +19,30 @@
     }
   };
 
+  // Our own apps, shown in the slot when no paid ad is available. They take turns per page view.
+  var REF = '&referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dhouse_ad';
+  var HOUSE_ADS = [
+    {
+      name: 'Docora: Documents & PDF',
+      short: 'Docora',
+      text: 'Scan, sign, merge and find any document. Private, on your phone.',
+      shortText: 'Scan, sign & find any document',
+      icon: '/assets/img/apps/docora.webp',
+      accent: '#5B4CDA',
+      url: 'https://play.google.com/store/apps/details?id=com.docora.document' + REF
+    },
+    {
+      name: 'BrainBuzz: Daily Challenge',
+      short: 'BrainBuzz',
+      text: 'Quick maths, memory, logic and word games. A daily workout for your mind.',
+      shortText: 'Daily brain games: maths, memory & words',
+      icon: '/assets/img/apps/brainbuzz.webp',
+      accent: '#6C4BF4',
+      url: 'https://play.google.com/store/apps/details?id=com.app.dailybrainchallenge' + REF
+    }
+  ];
+  var HOUSE_AFTER_MS = 8000;
+
   var PRODUCTION_HOSTS = ['apnaqr.in', 'www.apnaqr.in'];
   var LOADER = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=';
 
@@ -25,7 +52,6 @@
     host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1' ||
     /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host) // phone on the same Wi-Fi
   );
-  if (!isProduction && !isDemo) return;
 
   var boxes = [];
   document.querySelectorAll('[data-ad-slot-key]').forEach(function (box) {
@@ -34,6 +60,53 @@
     if (unit && ins) boxes.push({ box: box, ins: ins, unit: unit });
   });
   if (!boxes.length) return;
+
+  /* ---------- House ads ---------- */
+  var houseStart = 0;
+  try {
+    houseStart = parseInt(sessionStorage.getItem('apnaqr-house'), 10) || 0;
+    sessionStorage.setItem('apnaqr-house', String(houseStart + 1));
+  } catch (e) { houseStart = Math.floor(Math.random() * HOUSE_ADS.length); }
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function showHouse(b) {
+    if (b.house) return;
+    var i = boxes.indexOf(b);
+    var app = HOUSE_ADS[(houseStart + i) % HOUSE_ADS.length];
+    var a = document.createElement('a');
+    a.className = 'house-ad';
+    a.href = app.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.setProperty('--accent', app.accent);
+    a.innerHTML =
+      '<span class="house-ad__tag" aria-hidden="true">Ad</span>' +
+      '<img class="house-ad__icon" src="' + app.icon + '" width="64" height="64" alt="" loading="lazy">' +
+      '<span class="house-ad__body"><b><span class="house-ad__long">' + esc(app.name) + '</span><span class="house-ad__short">' + esc(app.short || app.name) + '</span></b>' +
+      '<span><span class="house-ad__long">' + esc(app.text) + '</span><span class="house-ad__short">' + esc(app.shortText || app.text) + '</span></span>' +
+      '<small class="house-ad__meta"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-play"/></svg>Free on Google Play</small></span>' +
+      '<span class="house-ad__cta">Install</span>';
+    a.setAttribute('aria-label', app.name + ' on Google Play. ' + app.text);
+    var inner = b.box.querySelector('.ad-slot__box');
+    inner.querySelectorAll('.ad-demo').forEach(function (d) { d.remove(); });
+    b.ins.hidden = true;
+    inner.appendChild(a);
+    b.box.classList.add('is-house');
+    b.box.hidden = false;
+    b.house = true;
+  }
+
+  function hideHouse(b) {
+    var inner = b.box.querySelector('.ad-slot__box');
+    var a = inner.querySelector('.house-ad'); if (a) a.remove();
+    b.ins.hidden = false;
+    b.box.classList.remove('is-house');
+    b.house = false;
+  }
+
+  // No AdSense here (previews, file://): our own apps only.
+  if (!isProduction && !isDemo) { boxes.forEach(showHouse); return; }
 
   // "Ad privacy choices" in the footer reopens Google's consent message when one is configured;
   // otherwise it simply links to the ads section of the privacy policy.
@@ -46,6 +119,12 @@
       }
     });
   });
+
+  if (isDemo && !/[?&]ads=placeholder\b/.test(location.search)) {
+    document.documentElement.setAttribute('data-ad-mode', 'demo');
+    boxes.forEach(showHouse);
+    return;
+  }
 
   if (isDemo) {
     document.documentElement.setAttribute('data-ad-mode', 'demo');
@@ -72,7 +151,23 @@
     b.box.hidden = false;
   });
 
-  function hideAll() { boxes.forEach(function (b) { b.box.hidden = true; }); }
+  // Script blocked or offline: show our own apps instead of leaving gaps.
+  function houseAll() { boxes.forEach(showHouse); }
+
+  // Watch each unit: Google sets data-ad-status="unfilled" when it has no ad (e.g. before approval).
+  boxes.forEach(function (b) {
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        var st = b.ins.getAttribute('data-ad-status');
+        if (st === 'unfilled') showHouse(b);
+        if (st === 'filled' && b.house) hideHouse(b); // a slow paid ad arrived after the fallback
+      }).observe(b.ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+    setTimeout(function () {
+      var filled = b.ins.getAttribute('data-ad-status') === 'filled' || b.ins.querySelector('iframe') && b.ins.offsetHeight > 0;
+      if (!filled) showHouse(b);
+    }, HOUSE_AFTER_MS);
+  });
 
   function load() {
     if (!document.querySelector('script[src^="' + LOADER + '"]')) {
@@ -80,13 +175,13 @@
       s.async = true;
       s.src = LOADER + encodeURIComponent(ADSENSE.client);
       s.crossOrigin = 'anonymous';
-      s.onerror = hideAll; // blocked or offline: collapse the slots instead of leaving gaps
+      s.onerror = houseAll;
       document.head.appendChild(s);
     }
     window.adsbygoogle = window.adsbygoogle || [];
     boxes.forEach(function (b) {
       if (b.ins.getAttribute('data-adsbygoogle-status')) return;
-      try { window.adsbygoogle.push({}); } catch (e) { b.box.hidden = true; }
+      try { window.adsbygoogle.push({}); } catch (e) { showHouse(b); }
     });
   }
 

@@ -16,8 +16,13 @@ Use a local server rather than opening the files directly: the site uses root-re
 ## Structure
 
 ```
-index.html              Home: QR generator first, then the Apna QR app, our apps and FAQ
+index.html              Home: all tools first, then the QR generator, the Apna QR app, guides and FAQ
 create/index.html       Standalone QR generator
+scan/index.html         Web scanner: camera, image/paste/drop, single + batch mode (CSV export)
+tools/index.html        Tools hub (same tools as the app's Tools tab)
+tools/business-kit/     Business QR Kit: A4 shop poster (UPI, WhatsApp, review, location, Wi-Fi), PDF/PNG/print
+tools/print-studio/     QR Print Studio: A4 grids, 21-up labels, round stickers, table stand; print/PDF/PNG
+tools/bulk-create/      Bulk create: one QR per line, ZIP of PNGs or send to Print Studio
 privacy.html            Privacy policy (link this in Play Console)
 terms.html              Terms of use
 about.html              About page
@@ -27,22 +32,38 @@ guides/<slug>/index.html  One article per folder (clean URLs like /guides/how-to
 404.html                Not-found page (GitHub Pages serves it automatically)
 assets/css/styles.css   Design tokens (light/dark) + all components
 assets/js/main.js       Theme toggle, nav, scroll reveal, magnetic buttons, confetti
-assets/js/generator.js  QR generator (payloads mirror the app's QrPayloadBuilder.kt)
-assets/vendor/          qr-code-styling 1.9.2, with licence
+assets/js/generator.js  QR generator (payloads mirror the app's QrPayloadBuilder.kt; frames mirror QrRenderer.kt)
+assets/js/qr-core.js    Shared engine for the tools: styled canvas renderer (port of QrRenderer.kt), content
+                        parser (QrContentParser.kt), decoder wrapper, PDF + ZIP writers, print queue
+assets/js/scan.js, bulk.js, print-studio.js, business-kit.js   One script per tool page
+assets/vendor/          qr-code-styling 1.9.2 (generator), qrcode-generator 1.4.4 (encoder for the tools),
+                        jsQR 1.4.0 (decoder fallback when the browser has no BarcodeDetector), with licences
 assets/img/             Icons, logos (SVG), OG image, app icons (apps/), Play Store screenshots used in the app promo (screens/)
 assets/js/ads.js        AdSense units, hostname-based demo/production mode, loader
 CNAME, .nojekyll, ads.txt, app-ads.txt, robots.txt, sitemap.xml, manifest.webmanifest
 ```
 
+The tool pages share the header and footer of `create/index.html`. If you change the nav or footer, update every page (a search-and-replace across `*.html` works).
+
+The tools grid appears in both `tools/index.html` and the "Free tools" section of `index.html`, between `<!-- TOOLS:START -->` and `<!-- TOOLS:END -->` on the tools page. Keep them in sync.
+
 The generator markup appears in both `index.html` and `create/index.html`, between `<!-- GENERATOR:START -->` and `<!-- GENERATOR:END -->`. If you change one copy, change the other too.
+
+## Free web exports and the app prompt
+
+Each browser session gets **2 free downloads, prints or shares** on the website (generator PNG/SVG/Share, Bulk ZIP, Print Studio Print/PDF/PNG, Business Kit PDF/PNG/Print/Share). From the 3rd one, a popup promotes the free Android app for the same feature. The count lives in `sessionStorage` (`apnaqr-exports`), so it resets when the visitor closes the tab.
+
+Settings are at the "App prompt" block in `assets/js/main.js`:
+
+- `FREE_PER_SESSION` (default `2`): how many free exports before the popup.
+- `HARD_LIMIT` (default `false`): `false` shows a "Continue on the web" button; `true` blocks further web exports.
+- `PLAY_URL`: the Play Store link (tagged with `utm_medium=export_limit` so installs from the popup show up in Play Console).
+
+Clicks that fail validation (empty form, no codes added) never use up a free export.
 
 ## Guides
 
 Articles live in `guides/<slug>/index.html` and copy the header and footer of `privacy.html`. To add one, copy an existing article folder, change the `<title>`, description, canonical URL, JSON-LD, heading and body, then add a card to `guides/index.html` and a `<url>` to `sitemap.xml`. Write original, useful text (600+ words); AdSense rejects thin or copied content.
-
-## Our apps
-
-The "Our apps" cards in `index.html` link to the Play Store listings. Icons live in `assets/img/apps/` (192×192 WebP). To add an app, copy an `<li class="app-card">` block, set its `--accent` colour, icon, text and Play link.
 
 ## Replace the placeholders
 
@@ -58,16 +79,26 @@ Publisher ID `ca-pub-2294761279203706` is set in `assets/js/ads.js`, the `google
 
 | Unit | Slot ID | Where | Sizes (mobile / desktop) |
 | --- | --- | --- | --- |
-| Horizontal ad 1 | `1993165487` | Below the QR generator (home and `/create/`) | 320×100 / 728×90 |
-| Horizontal ad 2 | `1076678798` | Between "Our apps" and the FAQ (home only) | 320×100 / 728×90 |
+| Horizontal ad 1 | `1993165487` | Below the QR generator (home and `/create/`), and at the bottom of `/scan/`, `/tools/` and each tool page | 320×100 / 728×90 |
+| Horizontal ad 2 | `1076678798` | Below the app promo, before Guides and FAQ (home only) | 320×100 / 728×90 |
 
 `ads.js` picks the mode from the hostname, so nothing needs toggling before you deploy:
 
 - **Production:** `https://apnaqr.in` and `https://www.apnaqr.in`. Fills the real units and loads `adsbygoogle.js` once per page, after page load.
-- **Demo:** `localhost`, `127.0.0.1` and private LAN IPs (e.g. `192.168.x.x`). Shows dashed "Demo Ad — Not a real advertisement" boxes with the same size and placement. Nothing is requested from Google.
-- **Anything else:** `*.github.io`, `file://`, plain `http://`. No ads and no requests.
+- **Demo:** `localhost`, `127.0.0.1` and private LAN IPs (e.g. `192.168.x.x`). Shows the house ads (or, with `?ads=placeholder`, dashed "Demo Ad — Not a real advertisement" boxes with the same size and placement). Nothing is requested from Google.
+- **Anything else:** `*.github.io`, `file://`, plain `http://`. House ads only, no requests to Google.
 
 Privacy, terms and the 404 page never show ads.
+
+### House ads (our own apps)
+
+When AdSense has no ad for a slot, the slot shows a banner for one of our own apps instead of an empty box. These are **Docora** and **BrainBuzz**, and they take turns on each page view. This happens:
+
+- **Production:** when Google marks the unit `unfilled` (for example before the site is approved), when nothing has filled after 8 seconds, or when the AdSense script is blocked. If a slow paid ad arrives later, it replaces the house ad.
+- **Localhost / LAN:** always. Add `?ads=placeholder` to the URL to see the grey size placeholders instead.
+- **Other hosts** (github.io previews, file://): always, with no request to Google.
+
+House ads keep the slot's normal "Advertisement" label and are styled like a display banner with a small "Ad" tag. Play links carry `utm_medium=house_ad`, so installs show up in Play Console. To add, remove or reword an app, edit `HOUSE_ADS` at the top of `assets/js/ads.js`. Icons live in `assets/img/apps/` (192×192 WebP).
 
 ### Preview ad placements locally
 
@@ -75,13 +106,13 @@ Privacy, terms and the 404 page never show ads.
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000` and scroll below the generator for horizontal ad 1, and below "Our apps" for horizontal ad 2. To check other widths, use your browser's device toolbar (Ctrl+Shift+M in Chrome or Firefox): try 360px (mobile) and 1280px or wider (desktop). The size label in each box switches at 768px. To preview on your phone, open `http://<your-computer's-LAN-IP>:8000` on the same Wi-Fi.
+Open `http://localhost:8000` and scroll below the generator for horizontal ad 1, and below the app promo for horizontal ad 2. To check other widths, use your browser's device toolbar (Ctrl+Shift+M in Chrome or Firefox): try 360px (mobile) and 1280px or wider (desktop). The size label in each box switches at 768px. To preview on your phone, open `http://<your-computer's-LAN-IP>:8000` on the same Wi-Fi.
 
 ### Before real ads can show
 
-1. Google must approve `apnaqr.in` in AdSense. Until then the production boxes may stay empty, and an unfilled unit hides itself.
+1. Google must approve `apnaqr.in` in AdSense. Until then the slots show the house ads.
 2. Check that `https://apnaqr.in/ads.txt` is reachable after deploying.
-3. In AdSense → Privacy & messaging, publish the **European regulations** (GDPR) message, and optionally the US state regulations message. Google's script shows it automatically. The footer link "Ad privacy choices" reopens it.
+3. In AdSense → Privacy & messaging, publish the **European regulations** (GDPR) message, and optionally the US state regulations message. Google's script shows it automatically. The footer no longer has an "Ad privacy choices" link, so also turn on the message's own **revocation link** (Privacy & messaging → European regulations → Settings), which lets EEA/UK visitors change their consent later. The footer's "More Apps" link opens our Google Play developer page.
 4. To change units later, edit only the `ADSENSE` object at the top of `assets/js/ads.js`. Never use AdMob (`ca-app-pub-…`) IDs there.
 
 ## Host on GitHub Pages with apnaqr.in

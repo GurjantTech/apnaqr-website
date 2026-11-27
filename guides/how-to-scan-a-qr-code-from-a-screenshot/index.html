@@ -67,8 +67,8 @@
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="/#create">QR generator</a>
-      <a href="/#scanner">Scanner app</a>
-      <a href="/#apps">Our apps</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/#faq">FAQ</a>
     </nav>
@@ -144,22 +144,64 @@
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
-      <p>Free QR code generator and the Apna QR app for Android.</p>
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
+        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
     </div>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="/create/">QR generator</a>
-      <a href="/guides/">Guides</a>
-      <a href="/#apps">Our apps</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#ads" data-ad-privacy hidden>Ad privacy choices</a>
-    </nav>
-    <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
   </div>
 </footer>
 <canvas class="confetti" data-confetti aria-hidden="true"></canvas>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Print Studio: Print QR Codes on A4, Labels & Stickers | Apna QR</title>
+<meta name="description" content="Arrange many QR codes on A4 sheets, 21-up label sheets, round stickers or a folding table stand. Add captions and copies, then print or download a PDF. Free.">
+<link rel="canonical" href="https://apnaqr.in/tools/print-studio/">
+<meta name="theme-color" content="#2D67E8">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apna QR">
+<meta property="og:url" content="https://apnaqr.in/tools/print-studio/">
+<meta property="og:title" content="QR Print Studio: Print QR Codes on A4, Labels & Stickers | Apna QR">
+<meta property="og:description" content="Arrange many QR codes on A4 sheets, 21-up label sheets, round stickers or a folding table stand. Add captions and copies, then print or download a PDF. Free.">
+<meta property="og:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('apnaqr-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/qr-core.js" defer></script>
+<script src="/assets/js/print-studio.js" defer></script>
+<script src="/assets/js/ads.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#studio">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Apna QR home">
+      <img src="/assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <span>Apna QR</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="/#create">QR generator</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg class="i i-theme-sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        <svg class="i i-theme-moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+      </button>
+      <a class="btn btn--grad btn--sm magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" rel="noopener">Get the app</a>
+      <button class="icon-btn nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="tool-hero" aria-labelledby="studio-title">
+    <div class="container">
+      <div class="tool-hero__band grain" data-hero>
+        <div class="hero__cursor" aria-hidden="true"></div>
+        <p class="eyebrow">Shops · Warehouses · Events · Packaging</p>
+        <h1 id="studio-title">QR <span class="grad-word">Print Studio</span></h1>
+        <p class="gen-hero__sub">Arrange many QR codes on A4 sheets, label sheets, round stickers or a folding table stand. Then print it or download a PDF.</p>
+      </div>
+
+      <div class="tool tool--studio" id="studio" data-studio>
+        <div class="tool__panel card">
+          <div class="studio__head">
+            <h2 class="tool__h">QR codes <span class="studio__n" data-n></span></h2>
+          </div>
+          <form class="studio__add" data-add>
+            <label class="field"><span class="sr-only">New text or link</span><input name="newCode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Text or https:// link"></label>
+            <button type="submit" class="btn btn--grad btn--sm">Add</button>
+          </form>
+          <p class="gen__hint">Got a long list? Use <a href="/tools/bulk-create/">Bulk create</a> and choose “Print them”.</p>
+          <ul class="studio__items" data-items></ul>
+          <div class="empty" data-empty>
+            <p><b>No QR codes yet</b></p>
+            <p class="gen__hint">Type a text or link and press Add. The preview shows a sample so you can pick a layout.</p>
+          </div>
+
+          <h2 class="tool__h">Layout</h2>
+          <div class="layouts" role="radiogroup" aria-label="Sheet layout">
+            <label class="layout"><input type="radio" name="layout" value="large"><span><b>A4 · 6 large</b><small>2 × 3 grid</small></span></label>
+            <label class="layout"><input type="radio" name="layout" value="medium" checked><span><b>A4 · 12 medium</b><small>3 × 4 grid</small></span></label>
+            <label class="layout"><input type="radio" name="layout" value="small"><span><b>A4 · 24 small</b><small>4 × 6 grid</small></span></label>
+            <label class="layout"><input type="radio" name="layout" value="labels"><span><b>Labels · 21 per sheet</b><small>63.5 × 38.1 mm</small></span></label>
+            <label class="layout"><input type="radio" name="layout" value="stickers"><span><b>Round stickers · 20</b><small>45 mm circles</small></span></label>
+            <label class="layout"><input type="radio" name="layout" value="tent"><span><b>Table stand</b><small>Fold in half</small></span></label>
+          </div>
+          <p class="gen__hint" data-layout-hint hidden></p>
+          <div class="studio__opts">
+            <label class="check"><input type="checkbox" name="captions" checked><span>Show captions</span></label>
+            <label class="check"><input type="checkbox" name="cut" checked><span>Cut lines</span></label>
+            <label class="check"><input type="checkbox" name="styles" checked><span>Keep each code's style</span></label>
+          </div>
+        </div>
+
+        <div class="tool__preview card">
+          <div class="studio__bar">
+            <p class="gen__label" data-pages>1 page</p>
+            <span class="studio__sample" data-sample>Sample</span>
+          </div>
+          <div class="sheets" data-sheets></div>
+          <div class="tool__actions">
+            <button type="button" class="btn btn--grad magnetic" data-print-now><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"/></svg>Print</button>
+            <button type="button" class="btn btn--soft" data-pdf>Download PDF</button>
+            <button type="button" class="btn btn--soft" data-png>PNG pages</button>
+          </div>
+          <p class="preview__error" data-error hidden role="alert"></p>
+          <p class="preview__note">Print at <b>100% / actual size</b> so labels and stickers line up with the sheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="print-sheets" data-print-sheets aria-hidden="true"></div>
+
+  <section class="section" aria-labelledby="studio-how">
+    <div class="container container--narrow prose tool-prose">
+      <h2 id="studio-how">Print QR codes the easy way</h2>
+      <p>Add codes by typing a link or text, or send a whole list from <a href="/tools/bulk-create/">Bulk create</a> or <a href="/scan/#batch">Batch scan</a>. Give each code a caption and set how many copies you need. The preview updates as you go.</p>
+      <h2>Which layout should I use?</h2>
+      <ul>
+        <li><b>A4 grids</b> (6, 12 or 24 per page) for menus, shelves, notice boards and handouts. Cut along the dotted lines.</li>
+        <li><b>Labels · 21 per sheet</b> fits standard A4 label sheets with 63.5 × 38.1 mm labels (3 × 7, like L7160 or J8160). Great for stock, files and parcels.</li>
+        <li><b>Round stickers</b> prints 20 circles of 45 mm, for packaging and product lids.</li>
+        <li><b>Table stand</b> prints one code twice. Fold along the dotted line and stand it on a café or reception table. It reads the right way up from both sides.</li>
+      </ul>
+      <p>Always print at actual size (100%). Turn off “fit to page” in the print dialog, or the labels will not line up. See our <a href="/guides/qr-code-size-and-printing-guide/">QR code size and printing guide</a> for minimum sizes.</p>
+    </div>
+  </section>
+
+  <aside class="ad-slot" data-ad-slot-key="horizontal-1" aria-label="Advertisement" hidden>
+    <div class="container">
+      <div class="ad-slot__box">
+        <p class="ad-slot__label">Advertisement</p>
+        <ins class="adsbygoogle ad-slot__unit" style="display:block" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
+        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+<canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+</body>
+</html>

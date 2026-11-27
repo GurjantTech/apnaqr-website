@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scan QR Code Online with Camera or Image | Apna QR</title>
+<meta name="description" content="Scan a QR code online with your camera, a screenshot or a photo. Batch scan many codes, count repeats and export CSV. Free, private and runs 100% in your browser.">
+<link rel="canonical" href="https://apnaqr.in/scan/">
+<meta name="theme-color" content="#2D67E8">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apna QR">
+<meta property="og:url" content="https://apnaqr.in/scan/">
+<meta property="og:title" content="Scan QR Code Online with Camera or Image | Apna QR">
+<meta property="og:description" content="Scan a QR code online with your camera, a screenshot or a photo. Batch scan many codes, count repeats and export CSV. Free, private and runs 100% in your browser.">
+<meta property="og:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('apnaqr-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/qr-core.js" defer></script>
+<script src="/assets/js/scan.js" defer></script>
+<script src="/assets/js/ads.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#scanner">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Apna QR home">
+      <img src="/assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <span>Apna QR</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="/#create">QR generator</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg class="i i-theme-sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        <svg class="i i-theme-moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+      </button>
+      <a class="btn btn--grad btn--sm magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" rel="noopener">Get the app</a>
+      <button class="icon-btn nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="tool-hero" aria-labelledby="scan-title">
+    <div class="container">
+      <div class="tool-hero__band grain" data-hero>
+        <div class="hero__cursor" aria-hidden="true"></div>
+        <p class="eyebrow">Free · Private · Nothing uploaded</p>
+        <h1 id="scan-title">Scan a <span class="grad-word">QR code</span> online</h1>
+        <p class="gen-hero__sub">Use your camera, or pick a screenshot or photo. Batch mode scans code after code, counts repeats and exports a CSV.</p>
+      </div>
+
+      <div class="scan" id="scanner" data-scanner>
+        <div class="scan__main card">
+          <div class="scan__top">
+            <div class="seg seg--fit" role="radiogroup" aria-label="Scan mode">
+              <label><input type="radio" name="scan-mode" value="single" checked><span>Single scan</span></label>
+              <label><input type="radio" name="scan-mode" value="batch"><span>Batch scan</span></label>
+            </div>
+          </div>
+
+          <div class="scan__view" data-drop>
+            <video class="scan__video" data-video playsinline muted hidden></video>
+            <div class="viewfinder scan__finder" data-finder hidden aria-hidden="true">
+              <span class="vf-corner vf-corner--tl"></span><span class="vf-corner vf-corner--tr"></span>
+              <span class="vf-corner vf-corner--bl"></span><span class="vf-corner vf-corner--br"></span>
+              <span class="scan-line"></span>
+            </div>
+            <div class="scan__idle" data-idle>
+              <span class="chip-ic"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-scan"/></svg></span>
+              <p class="scan__idle-title">Point your camera at a QR code</p>
+              <p class="gen__hint">or drop an image here, or paste a screenshot with Ctrl+V</p>
+            </div>
+            <p class="scan__banner" data-banner hidden role="status"></p>
+          </div>
+
+          <div class="scan__controls">
+            <button type="button" class="btn btn--grad magnetic" data-camera><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-scan"/></svg><span data-camera-label>Start camera</span></button>
+            <label class="btn btn--soft file-btn"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-image"/></svg>Scan an image<input type="file" accept="image/*" data-file multiple></label>
+            <button type="button" class="btn btn--ghost btn--sm" data-flip hidden>Switch camera</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-torch hidden aria-pressed="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-flash"/></svg>Flash</button>
+          </div>
+          <p class="preview__error" data-error hidden role="alert"></p>
+          <p class="preview__note"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>Codes are read on your device. Camera video and images never leave it.</p>
+        </div>
+
+        <aside class="scan__side">
+          <div class="result card" data-result hidden aria-live="polite">
+            <div class="result__head">
+              <span class="chip-ic" data-r-icon><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"/></svg></span>
+              <div class="result__id">
+                <p class="result__type" data-r-type></p>
+                <h2 class="result__title" data-r-title></h2>
+              </div>
+            </div>
+            <p class="result__warn" data-r-warn hidden></p>
+            <dl class="result__fields" data-r-fields></dl>
+            <div class="result__actions" data-r-actions></div>
+            <button type="button" class="btn btn--ghost btn--sm result__again" data-again>Scan another</button>
+          </div>
+
+          <div class="batch card" data-batch hidden>
+            <div class="batch__stats">
+              <p><b data-b-count>0</b> scanned</p>
+              <p><b data-b-repeats>0</b> repeats</p>
+              <button type="button" class="btn btn--ghost btn--sm" data-b-pause disabled>Pause</button>
+            </div>
+            <p class="gen__hint" data-b-empty>Start the camera and point it at codes one after another. New codes are added here; repeats are counted, not duplicated.</p>
+            <ol class="batch__list" data-b-list></ol>
+            <div class="batch__actions">
+              <button type="button" class="btn btn--grad btn--sm" data-b-csv disabled><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"/></svg>Export CSV</button>
+              <button type="button" class="btn btn--soft btn--sm" data-b-print disabled>Print them</button>
+              <button type="button" class="btn btn--soft btn--sm" data-b-copy disabled>Copy all</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-b-clear disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="scan__tips card" data-tips>
+            <h2>Tips for a quick scan</h2>
+            <ul>
+              <li>Hold the code flat and fill about half the frame.</li>
+              <li>Tap <b>Flash</b> in low light (phones that support it).</li>
+              <li>For a code in a screenshot, use <b>Scan an image</b> or paste it here.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="scan-how">
+    <div class="container container--narrow prose tool-prose">
+      <h2 id="scan-how">How to scan a QR code online</h2>
+      <p>Tap <b>Start camera</b> and allow camera access. Hold the QR code inside the frame and Apna QR reads it in a moment. You then get a button for the right action: open the link, pay with your UPI app, save the contact, add the event to your calendar, copy the Wi-Fi password or open the place in Maps.</p>
+      <p>No camera? Choose <b>Scan an image</b> to read a QR code from a screenshot, a photo or a downloaded file. You can also drag an image onto the scanner or paste one from your clipboard.</p>
+      <h2>Batch scan for stock and events</h2>
+      <p>Switch to <b>Batch scan</b> to read many codes without stopping, for example while counting stock, checking in guests or collecting product codes. Each new code joins the list. A code you already scanned is counted as a repeat instead of being added twice. When you finish, export a CSV for Excel or Google Sheets, or send the codes to the <a href="/tools/print-studio/">Print Studio</a>.</p>
+      <h2>Is it safe?</h2>
+      <p>Everything happens inside your browser. The camera feed and your images are never uploaded. Before you open a link, check the address shown on the result card. Before you pay by UPI, make sure the payee name is the one you expect. Read our guide on <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">scanning UPI QR codes safely</a>.</p>
+    </div>
+  </section>
+
+  <aside class="ad-slot" data-ad-slot-key="horizontal-1" aria-label="Advertisement" hidden>
+    <div class="container">
+      <div class="ad-slot__box">
+        <p class="ad-slot__label">Advertisement</p>
+        <ins class="adsbygoogle ad-slot__unit" style="display:block" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
+        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+<canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+</body>
+</html>

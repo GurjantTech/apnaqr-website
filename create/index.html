@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free QR Code Generator | Apna QR</title>
-<meta name="description" content="Make a free styled QR code for links, Wi-Fi, UPI, WhatsApp, contacts and more. Custom dots, eyes, gradients and your logo. Runs 100% in your browser.">
+<meta name="description" content="Make a free styled QR code for links, Wi-Fi, UPI, WhatsApp, contacts and more. Custom dots, eyes, gradients, frames and your logo. Runs 100% in your browser.">
 <link rel="canonical" href="https://apnaqr.in/create/">
 <meta name="theme-color" content="#2D67E8">
 <meta name="color-scheme" content="light dark">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Apna QR">
 <meta property="og:url" content="https://apnaqr.in/create/">
 <meta property="og:title" content="Free QR Code Generator | Apna QR">
-<meta property="og:description" content="Make a free styled QR code for links, Wi-Fi, UPI, WhatsApp, contacts and more. Custom dots, eyes, gradients and your logo. Runs 100% in your browser.">
+<meta property="og:description" content="Make a free styled QR code for links, Wi-Fi, UPI, WhatsApp, contacts and more. Custom dots, eyes, gradients, frames and your logo. Runs 100% in your browser.">
 <meta property="og:image" content="https://apnaqr.in/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,6 +29,7 @@
 <link rel="preload" href="/assets/vendor/qr-code-styling-1.9.2.min.js" as="script">
 <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('apnaqr-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/qr-core.js" defer></script>
 <script src="/assets/js/generator.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
 <link rel="alternate" href="android-app://com.app.apnaqrscanner/https/apnaqr.in/create/">
@@ -44,8 +45,8 @@
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="/#create">QR generator</a>
-      <a href="/#scanner">Scanner app</a>
-      <a href="/#apps">Our apps</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
       <a href="/#faq">FAQ</a>
     </nav>
@@ -69,7 +70,7 @@
         <div class="hero__cursor" aria-hidden="true"></div>
         <p class="eyebrow">Free · No sign-up · No uploads</p>
         <h1 id="create-title">Free <span class="grad-word">QR code</span> generator</h1>
-        <p class="gen-hero__sub">Make QR codes for links, text, Wi-Fi, WhatsApp, UPI, phone, email, SMS, contacts and locations. Add colours and your logo, then download PNG or SVG.</p>
+        <p class="gen-hero__sub">Make QR codes for links, text, Wi-Fi, WhatsApp, UPI, phone, email, SMS, contacts, locations, social profiles and events. Add colours, a frame and your logo, then download PNG or SVG.</p>
       </div>
 <!-- GENERATOR:START -->
       <form class="gen" data-generator novalidate>
@@ -86,6 +87,8 @@
             <label class="type-chip" style="--a: var(--c-sms)"><input type="radio" name="qr-type" value="sms"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sms"/></svg></span>SMS</label>
             <label class="type-chip" style="--a: var(--c-contact)"><input type="radio" name="qr-type" value="contact"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-user"/></svg></span>Contact</label>
             <label class="type-chip" style="--a: var(--c-location)"><input type="radio" name="qr-type" value="location"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-pin"/></svg></span>Location</label>
+            <label class="type-chip" style="--a: var(--c-deeplink)"><input type="radio" name="qr-type" value="social"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-globe"/></svg></span>Social</label>
+            <label class="type-chip" style="--a: var(--c-event)"><input type="radio" name="qr-type" value="event"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"/></svg></span>Event</label>
           </div>
 
           <div class="fields" data-fields="url">
@@ -138,12 +141,30 @@
             <label class="field"><span>Label (optional)</span><input name="geoLabel" type="text" placeholder="Shaadi venue"></label>
             <button class="btn btn--soft btn--sm" type="button" data-geo><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-pin"/></svg>Use my location</button>
           </div>
+          <div class="fields" data-fields="social" hidden>
+            <label class="field"><span>Platform</span>
+              <select name="platform"><option value="https://instagram.com/">Instagram</option><option value="https://youtube.com/@">YouTube</option><option value="https://facebook.com/">Facebook</option><option value="https://x.com/">X</option><option value="https://linkedin.com/in/">LinkedIn</option><option value="https://t.me/">Telegram</option></select>
+            </label>
+            <label class="field"><span>Username or profile link</span><input name="handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname"></label>
+          </div>
+          <div class="fields" data-fields="event" hidden>
+            <label class="field field--full"><span>Event name</span><input name="evTitle" type="text" placeholder="Annual meetup"></label>
+            <label class="field"><span>Starts</span><input name="evStart" type="datetime-local"></label>
+            <label class="field"><span>Ends (optional)</span><input name="evEnd" type="datetime-local"></label>
+            <label class="field"><span>Venue (optional)</span><input name="evLocation" type="text" placeholder="Hall A, City Centre"></label>
+            <label class="field"><span>Note (optional)</span><input name="evNotes" type="text"></label>
+          </div>
         </fieldset>
 
         <div class="gen__preview">
           <div class="preview card">
-            <div class="preview__qr" data-qr-out role="img" aria-label="QR code preview">
-              <noscript><p class="gen__hint">Turn on JavaScript to use the QR generator.</p></noscript>
+            <div class="preview__stage">
+              <div class="qr-frame" data-frame>
+                <span class="qr-frame__label" data-frame-label aria-hidden="true"></span>
+                <div class="preview__qr" data-qr-out role="img" aria-label="QR code preview">
+                  <noscript><p class="gen__hint">Turn on JavaScript to use the QR generator.</p></noscript>
+                </div>
+              </div>
             </div>
             <p class="preview__warn" data-contrast-warn hidden role="status"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-alert"/></svg>Hard to scan with this style</p>
             <p class="preview__error" data-error hidden role="status"></p>
@@ -209,6 +230,20 @@
           </div>
           <label class="check"><input type="checkbox" name="eyeMatch" checked><span>Eyes match the dots</span></label>
 
+          <div class="seg-block">
+            <p class="gen__label" id="frame-label">Frame</p>
+            <div class="seg" role="radiogroup" aria-labelledby="frame-label">
+              <label><input type="radio" name="frame" value="none" checked><span>None</span></label>
+              <label><input type="radio" name="frame" value="border"><span>Border</span></label>
+              <label><input type="radio" name="frame" value="bottom"><span>Label below</span></label>
+              <label><input type="radio" name="frame" value="top"><span>Label above</span></label>
+            </div>
+          </div>
+          <div class="frame-opts" data-frame-opts hidden>
+            <label class="color"><input type="color" name="frameColor" value="#2D67E8"><span>Frame</span></label>
+            <label class="field" data-frame-text-field><span>Label text</span><input name="frameText" type="text" maxlength="24" value="SCAN ME"></label>
+          </div>
+
           <div class="logo-row">
             <label class="btn btn--soft btn--sm file-btn">
               <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-upload"/></svg>
@@ -222,13 +257,13 @@
       </form>
 
       <div class="nudge">
-        <p><b>Want to scan codes, keep history &amp; add frames?</b> Get the free Apna QR app.</p>
+        <p><b>Scan codes on the go, with flash and offline history?</b> Get the free Apna QR app.</p>
         <a class="play-badge play-badge--sm" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="161" height="48" loading="lazy" alt="Get it on Google Play"></a>
       </div>
 <!-- GENERATOR:END -->
       <ul class="trust__list">
         <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
-        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-qr"/></svg>10 QR types</li>
+        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-qr"/></svg>12 QR types</li>
         <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"/></svg>PNG &amp; SVG</li>
         <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
       </ul>
@@ -247,22 +282,64 @@
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
-      <p>Free QR code generator and the Apna QR app for Android.</p>
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
+        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
     </div>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="/create/">QR generator</a>
-      <a href="/guides/">Guides</a>
-      <a href="/#apps">Our apps</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#ads" data-ad-privacy hidden>Ad privacy choices</a>
-    </nav>
-    <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
   </div>
 </footer>
 <canvas class="confetti" data-confetti aria-hidden="true"></canvas>
