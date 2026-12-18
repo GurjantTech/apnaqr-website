@@ -4,7 +4,7 @@
    - demo (localhost, 127.0.0.1, ::1, private LAN IPs): house ads, no request to Google
      (add ?ads=placeholder to the URL to see the grey size placeholders instead)
    - anything else (github.io previews, file://, unknown hosts): house ads, no request to Google
-   House ads promote our own apps (Docora, BrainBuzz). In production they fill a slot when AdSense
+   House ads promote our own apps (Docora, BrainBuzz, Radio Orbit), picked at random. In production they fill a slot when AdSense
    returns no ad ("unfilled", e.g. before the site is approved), when nothing has filled after
    HOUSE_AFTER_MS, or when the AdSense script is blocked. They keep the slot's normal "Advertisement" label. Never use AdMob (app) IDs here. */
 (function () {
@@ -19,7 +19,8 @@
     }
   };
 
-  // Our own apps, shown in the slot when no paid ad is available. They take turns per page view.
+  // Our own apps, shown in the slot when no paid ad is available. Picked at random on each page view;
+  // two slots on the same page never show the same app.
   var REF = '&referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dhouse_ad';
   var HOUSE_ADS = [
     {
@@ -39,6 +40,15 @@
       icon: '/assets/img/apps/brainbuzz.webp',
       accent: '#6C4BF4',
       url: 'https://play.google.com/store/apps/details?id=com.app.dailybrainchallenge' + REF
+    },
+    {
+      name: 'Radio Orbit: FM Radio Online',
+      short: 'Radio Orbit',
+      text: 'Listen to live FM radio stations online, from India and around the world.',
+      shortText: 'Live FM radio stations online',
+      icon: '/assets/img/apps/radioorbit.webp',
+      accent: '#651DE4',
+      url: 'https://play.google.com/store/apps/details?id=com.radioorbit.app' + REF
     }
   ];
   var HOUSE_AFTER_MS = 8000;
@@ -62,18 +72,19 @@
   if (!boxes.length) return;
 
   /* ---------- House ads ---------- */
-  var houseStart = 0;
-  try {
-    houseStart = parseInt(sessionStorage.getItem('apnaqr-house'), 10) || 0;
-    sessionStorage.setItem('apnaqr-house', String(houseStart + 1));
-  } catch (e) { houseStart = Math.floor(Math.random() * HOUSE_ADS.length); }
+  // Random order for this page view (Fisher-Yates shuffle); slot i shows houseOrder[i].
+  var houseOrder = HOUSE_ADS.slice();
+  for (var k = houseOrder.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1));
+    var tmp = houseOrder[k]; houseOrder[k] = houseOrder[j]; houseOrder[j] = tmp;
+  }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function showHouse(b) {
     if (b.house) return;
     var i = boxes.indexOf(b);
-    var app = HOUSE_ADS[(houseStart + i) % HOUSE_ADS.length];
+    var app = houseOrder[i % houseOrder.length];
     var a = document.createElement('a');
     a.className = 'house-ad';
     a.href = app.url;

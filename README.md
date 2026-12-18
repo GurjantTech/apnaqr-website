@@ -17,7 +17,8 @@ Use a local server rather than opening the files directly: the site uses root-re
 
 ```
 index.html              Home: all tools first, then the QR generator, the Apna QR app, guides and FAQ
-create/index.html       Standalone QR generator
+create/index.html       Standalone QR generator, with a how-to, QR type table and FAQ below it
+create/upi/index.html   UPI QR generator: same generator with UPI preselected, plus UPI-specific help and FAQ
 scan/index.html         Web scanner: camera, image/paste/drop, single + batch mode (CSV export)
 tools/index.html        Tools hub (same tools as the app's Tools tab)
 tools/business-kit/     Business QR Kit: A4 shop poster (UPI, WhatsApp, review, location, Wi-Fi), PDF/PNG/print
@@ -47,23 +48,35 @@ The tool pages share the header and footer of `create/index.html`. If you change
 
 The tools grid appears in both `tools/index.html` and the "Free tools" section of `index.html`, between `<!-- TOOLS:START -->` and `<!-- TOOLS:END -->` on the tools page. Keep them in sync.
 
-The generator markup appears in both `index.html` and `create/index.html`, between `<!-- GENERATOR:START -->` and `<!-- GENERATOR:END -->`. If you change one copy, change the other too.
+The generator markup appears in `index.html`, `create/index.html` and `create/upi/index.html`, between `<!-- GENERATOR:START -->` and `<!-- GENERATOR:END -->`. If you change one copy, change the others too. The UPI copy differs only in which type is preselected (`value="upi" checked`, and the `hidden` attribute swapped between the URL and UPI field groups).
+
+Any page can open the generator on a given type with a hash: `/create/#wifi`, `/create/#whatsapp`, `/create/#upi` and so on (all 12 type values work). This is handled at the bottom of `assets/js/generator.js`.
 
 ## Free web exports and the app prompt
 
-Each browser session gets **2 free downloads, prints or shares** on the website (generator PNG/SVG/Share, Bulk ZIP, Print Studio Print/PDF/PNG, Business Kit PDF/PNG/Print/Share). From the 3rd one, a popup promotes the free Android app for the same feature. The count lives in `sessionStorage` (`apnaqr-exports`), so it resets when the visitor closes the tab.
+Each browser session gets **2 downloads, prints or shares** on the website (generator PNG/SVG/Share, Bulk ZIP, Print Studio Print/PDF/PNG, Business Kit PDF/PNG/Print/Share) before the app is suggested. On the 3rd one, a popup suggests the free Android app **once**; after "Continue on the web" it doesn't appear again in that session (a prompt on every click is intrusive and hurts AdSense review). The count lives in `sessionStorage` (`apnaqr-exports`, plus `apnaqr-app-prompted`), so it resets when the visitor closes the tab.
 
 Settings are at the "App prompt" block in `assets/js/main.js`:
 
 - `FREE_PER_SESSION` (default `2`): how many free exports before the popup.
-- `HARD_LIMIT` (default `false`): `false` shows a "Continue on the web" button; `true` blocks further web exports.
+- `HARD_LIMIT` (default `false`): `false` shows a "Continue on the web" button and asks only once per session; `true` blocks further web exports and asks every time. Leave it `false`.
 - `PLAY_URL`: the Play Store link (tagged with `utm_medium=export_limit` so installs from the popup show up in Play Console).
 
 Clicks that fail validation (empty form, no codes added) never use up a free export.
 
 ## Guides
 
-Articles live in `guides/<slug>/index.html` and copy the header and footer of `privacy.html`. To add one, copy an existing article folder, change the `<title>`, description, canonical URL, JSON-LD, heading and body, then add a card to `guides/index.html` and a `<url>` to `sitemap.xml`. Write original, useful text (600+ words); AdSense rejects thin or copied content.
+Articles live in `guides/<slug>/index.html` (13 at the moment). Each has a breadcrumb, an author line linking to the editorial policy (`about.html#editorial`), published and updated dates, an FAQ where useful, sources, related links and an "About this guide" note. Head metadata: title, description, canonical, Open Graph incl. `article:published_time`/`article:modified_time`, and two JSON-LD blocks (`Article` and `BreadcrumbList`).
+
+To add one, copy an existing article folder (for example `guides/qr-code-not-scanning/`) and change the `<title>`, description, canonical URL, Open Graph tags, both JSON-LD blocks, breadcrumb, heading, dates and body. Then:
+
+1. Add a card in the right group on `guides/index.html`, and to its `ItemList` JSON-LD.
+2. Add a `<url>` to `sitemap.xml`.
+3. Link to it from at least one related guide or tool page.
+
+When you edit a guide's content, update the visible "Updated" date, `dateModified` and `article:modified_time`, and the `<lastmod>` in `sitemap.xml`.
+
+Write original, useful text that helps someone finish a task; cite official sources for facts about UPI, Google, WhatsApp or government services; don't publish numbers you can't source. Images for guides go in `assets/img/guides/`.
 
 ## Replace the placeholders
 
@@ -88,11 +101,11 @@ Publisher ID `ca-pub-2294761279203706` is set in `assets/js/ads.js`, the `google
 - **Demo:** `localhost`, `127.0.0.1` and private LAN IPs (e.g. `192.168.x.x`). Shows the house ads (or, with `?ads=placeholder`, dashed "Demo Ad — Not a real advertisement" boxes with the same size and placement). Nothing is requested from Google.
 - **Anything else:** `*.github.io`, `file://`, plain `http://`. House ads only, no requests to Google.
 
-Privacy, terms and the 404 page never show ads.
+Guides, about, contact, privacy, terms and the 404 page never show ads (they don't load `ads.js`). Keep it that way unless you update the "Ads on this website" section of `privacy.html`.
 
 ### House ads (our own apps)
 
-When AdSense has no ad for a slot, the slot shows a banner for one of our own apps instead of an empty box. These are **Docora** and **BrainBuzz**, and they take turns on each page view. This happens:
+When AdSense has no ad for a slot, the slot shows a banner for one of our own apps instead of an empty box. These are **Docora**, **BrainBuzz** and **Radio Orbit**, picked at random on each page view (two slots on the same page never show the same app). This happens:
 
 - **Production:** when Google marks the unit `unfilled` (for example before the site is approved), when nothing has filled after 8 seconds, or when the AdSense script is blocked. If a slow paid ad arrives later, it replaces the house ad.
 - **Localhost / LAN:** always. Add `?ads=placeholder` to the URL to see the grey size placeholders instead.
@@ -154,4 +167,5 @@ All of these should load over HTTPS:
 - **Theme:** follows the system light/dark setting. The toggle saves the visitor's choice in `localStorage` under `apnaqr-theme`.
 - **Motion:** all animation is turned off under `prefers-reduced-motion`.
 - **Fonts:** Poppins and Inter are the only assets loaded from a CDN (Google Fonts). Everything else is self-hosted.
+- **Barcodes on the web scanner:** where the browser has `BarcodeDetector` (Chrome on Android, ChromeOS, macOS), the scanner also reads EAN-13/8, UPC-A/E, Code 128, Code 39, Data Matrix, PDF417 and Aztec; a QR code is preferred if several codes are in view. Other browsers fall back to jsQR, which reads QR codes only. See `decoderReady()` in `assets/js/qr-core.js`.
 - **Payload formats** match the app exactly. For example, Wi-Fi adds `H:true;` only for hidden networks, and UPI puts `cu=INR` last.

@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apna QR">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://apnaqr.in/create/">
 <meta property="og:title" content="Free QR Code Generator | Apna QR">
 <meta property="og:description" content="Make a free styled QR code for links, Wi-Fi, UPI, WhatsApp, contacts and more. Custom dots, eyes, gradients, frames and your logo. Runs 100% in your browser.">
@@ -33,6 +34,50 @@
 <script src="/assets/js/generator.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
 <link rel="alternate" href="android-app://com.app.apnaqrscanner/https/apnaqr.in/create/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Apna QR – Free QR Code Generator",
+  "url": "https://apnaqr.in/create/",
+  "description": "Free in-browser QR code generator for links, text, Wi-Fi, WhatsApp, UPI, phone, email, SMS, contacts, locations, social profiles and events, with custom styles, frames and logos. Downloads as PNG or SVG.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en-IN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Apna QR",
+    "url": "https://apnaqr.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://apnaqr.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "QR code generator",
+      "item": "https://apnaqr.in/create/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#create">Skip to QR generator</a>
@@ -44,11 +89,11 @@
       <span>Apna QR</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="/#create">QR generator</a>
+      <a href="/create/">QR generator</a>
       <a href="/scan/">Scan QR</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/about.html">About</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
@@ -270,6 +315,91 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="create-how">
+    <div class="container container--narrow prose tool-prose">
+      <h2 id="create-how">How to make a QR code</h2>
+      <ol>
+        <li><b>Choose what's inside.</b> Pick a type under “What's inside?”. Each type fills in the right format, so phones know what to do when they scan it.</li>
+        <li><b>Fill in the details.</b> The preview updates as you type. If something is missing or in the wrong format, a message under the preview tells you what to fix.</li>
+        <li><b>Make it yours.</b> Pick a template, or set the dots, eyes, colours and frame yourself. Add your logo if you like. It stays on your device.</li>
+        <li><b>Check it.</b> Open “See what's inside” to read the exact content, and scan the preview with your phone.</li>
+        <li><b>Download.</b> PNG for sharing and everyday printing, SVG for designers, print shops and large sizes.</li>
+      </ol>
+
+      <h2>Which QR type should I use?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>What happens when someone scans it</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/create/#url">URL</a></td><td>Opens a web page</td><td>Websites, menus, forms, videos, documents</td></tr>
+            <tr><td><a href="/create/#text">Text</a></td><td>Shows the text; nothing opens</td><td>Short notes, serial numbers, instructions</td></tr>
+            <tr><td><a href="/create/#wifi">Wi-Fi</a></td><td>Offers to join the network</td><td>Homes, cafés, offices, homestays. <a href="/guides/how-to-make-a-wifi-qr-code/">Guide</a></td></tr>
+            <tr><td><a href="/create/#whatsapp">WhatsApp</a></td><td>Opens a chat with your number, with an optional ready-typed message</td><td>Orders, bookings, enquiries. <a href="/guides/whatsapp-qr-code-for-business/">Guide</a></td></tr>
+            <tr><td><a href="/create/upi/">UPI</a></td><td>Opens a UPI app with your payment details</td><td>Shop counters, fees, bills. <a href="/guides/how-to-create-upi-qr-code-for-shop/">Guide</a></td></tr>
+            <tr><td><a href="/create/#phone">Phone</a></td><td>Offers to call the number</td><td>Posters, vehicles, emergency contacts</td></tr>
+            <tr><td><a href="/create/#email">Email</a></td><td>Opens a new email with the address, subject and message filled in</td><td>Support requests, applications, feedback</td></tr>
+            <tr><td><a href="/create/#sms">SMS</a></td><td>Opens a text message to the number</td><td>Simple sign-ups and replies without internet</td></tr>
+            <tr><td><a href="/create/#contact">Contact</a></td><td>Offers to save a contact card (vCard)</td><td>Visiting cards, name badges, shop counters</td></tr>
+            <tr><td><a href="/create/#location">Location</a></td><td>Opens the place in a maps app</td><td>Wedding cards, event venues, hard-to-find shops</td></tr>
+            <tr><td><a href="/create/#social">Social</a></td><td>Opens your profile on the chosen platform</td><td>Instagram, YouTube, LinkedIn and more</td></tr>
+            <tr><td><a href="/create/#event">Event</a></td><td>Offers to add the event to the calendar</td><td>Invitations, classes, meetups</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Style it without breaking it</h2>
+      <p>A styled code gets more attention, but every design choice uses up some of the code's tolerance for errors. These rules keep it readable:</p>
+      <ul>
+        <li><b>Dark on light.</b> Dark dots on a white or very light background scan best. Light codes on dark backgrounds fail on many phones.</li>
+        <li><b>Strong contrast.</b> If you use a gradient, keep both colours dark. The preview warns you if the contrast gets too low.</li>
+        <li><b>A small logo.</b> Logos cover part of the code. The generator adds extra error correction when you add one, but keep the logo simple.</li>
+        <li><b>A frame label that explains.</b> “Scan for menu” or “Scan to pay” gets more scans than a bare code, and helps people trust it.</li>
+        <li><b>Short content.</b> Less content makes fewer, bigger squares, which scan faster and from further away.</li>
+      </ul>
+
+      <h2>PNG or SVG?</h2>
+      <p><b>PNG</b> is an image that opens everywhere: WhatsApp, Word, PowerPoint, Canva and home printers. Use it for sharing and for prints up to A4. <b>SVG</b> is a vector file that stays sharp at any size; give it to a designer or print shop for banners, boards and packaging. If a print shop asks for a PDF, place the SVG in their design file or use the <a href="/tools/print-studio/">Print Studio</a> to make a print-ready PDF.</p>
+
+      <h2>Test before you share or print</h2>
+      <p>Scan the preview with two phones, one of them older if you can. Check that the right thing opens. Then print one copy at the final size and scan it where it will be used. If it won't scan, our guide <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a> walks through the usual causes, and the <a href="/guides/qr-code-size-and-printing-guide/">printing guide</a> covers sizes.</p>
+
+      <h2>Codes that never expire</h2>
+      <p>Every code you make here is a <b>static</b> QR code: the content is written into the pattern itself. There is no redirect through our server, no scan limit and no subscription, so the code keeps working as long as the link, number or details inside it are valid. To change a printed code's destination later without reprinting, point it to a page you control and update that page. <a href="/guides/static-vs-dynamic-qr-codes/">Static vs dynamic QR codes</a> explains this in more detail.</p>
+
+      <h2>More questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can I use these QR codes for my business?</summary>
+          <p>Yes. Codes made here are free for personal and commercial use, with no watermark and no attribution needed.</p>
+        </details>
+        <details>
+          <summary>How many QR codes can I make?</summary>
+          <p>As many as you like, one at a time here. To make many at once from a list, use <a href="/tools/bulk-create/">Bulk create</a>.</p>
+        </details>
+        <details>
+          <summary>Can I edit a QR code after downloading it?</summary>
+          <p>The content of a static code can't be changed once it is printed. You can make a new code at any time. If you expect changes, point the code to a web page you can edit.</p>
+        </details>
+        <details>
+          <summary>Why does the preview say “Hard to scan with this style”?</summary>
+          <p>The dots and background are too close in brightness. Make the dots darker or the background lighter until the warning disappears.</p>
+        </details>
+        <details>
+          <summary>Does the generator work offline?</summary>
+          <p>Once the page has fully loaded, the generator runs in your browser and doesn't need the internet to make codes.</p>
+        </details>
+      </div>
+
+      <h2>Other free tools</h2>
+      <ul>
+        <li><a href="/tools/business-kit/">Business QR Kit</a>: a printable shop poster with UPI, WhatsApp, Google review, location and Wi-Fi codes.</li>
+        <li><a href="/tools/bulk-create/">Bulk create</a>: a QR code for every line of a list, as a ZIP of PNGs.</li>
+        <li><a href="/tools/print-studio/">QR Print Studio</a>: A4 sheets, label sheets, round stickers and table stands.</li>
+        <li><a href="/scan/">QR scanner</a>: read any code with your camera or from an image.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Ad: horizontal ad 1, below the QR generator. Shown by /assets/js/ads.js (real on apnaqr.in, demo on localhost) -->
   <aside class="ad-slot" data-ad-slot-key="horizontal-1" aria-label="Advertisement" hidden>
     <div class="container">
@@ -309,6 +439,7 @@
       <nav class="footer__col" aria-labelledby="f-create">
         <h2 id="f-create">Create</h2>
         <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
         <a href="/tools/bulk-create/">Bulk create</a>
         <a href="/tools/business-kit/">Business QR Kit</a>
         <a href="/tools/">All free tools</a>
@@ -322,8 +453,9 @@
       <nav class="footer__col" aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <a href="/guides/">All guides</a>
-        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
-        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
         <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
       </nav>
       <nav class="footer__col" aria-labelledby="f-company">

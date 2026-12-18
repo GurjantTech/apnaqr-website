@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UPI QR Code Generator: Free Payment QR for Shops &amp; Individuals | Apna QR</title>
+<meta name="description" content="Free UPI QR code generator: turn your UPI ID into a payment QR for any UPI app. Learn how UPI QR codes work, how to test one and how to avoid scams.">
+<link rel="canonical" href="https://apnaqr.in/create/upi/">
+<meta name="theme-color" content="#2D67E8">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apna QR">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://apnaqr.in/create/upi/">
+<meta property="og:title" content="Free UPI QR Code Generator | Apna QR">
+<meta property="og:description" content="Free UPI QR code generator: turn your UPI ID into a payment QR for any UPI app. Learn how UPI QR codes work, how to test one and how to avoid scams.">
+<meta property="og:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://apnaqr.in/assets/img/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@700;800&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="preload" href="/assets/vendor/qr-code-styling-1.9.2.min.js" as="script">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('apnaqr-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/qr-core.js" defer></script>
+<script src="/assets/js/generator.js" defer></script>
+<script src="/assets/js/ads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Apna QR UPI QR Code Generator",
+  "url": "https://apnaqr.in/create/upi/",
+  "description": "Free in-browser generator for UPI payment QR codes, with an optional fixed amount and note. Runs entirely in the browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en-IN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Apna QR",
+    "url": "https://apnaqr.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://apnaqr.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "QR code generator",
+      "item": "https://apnaqr.in/create/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UPI QR code generator",
+      "item": "https://apnaqr.in/create/upi/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#create">Skip to UPI QR generator</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Apna QR home">
+      <img src="/assets/img/logo-mark.svg" width="34" height="34" alt="">
+      <span>Apna QR</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="/create/">QR generator</a>
+      <a href="/scan/">Scan QR</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg class="i i-theme-sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        <svg class="i i-theme-moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+      </button>
+      <a class="btn btn--grad btn--sm magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" rel="noopener">Get the app</a>
+      <button class="icon-btn nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="gen-hero" id="create" aria-labelledby="create-title">
+    <div class="container">
+      <nav class="breadcrumb tool-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/create/">QR code generator</a></li><li><span aria-current="page">UPI QR code generator</span></li></ol></nav>
+      <div class="gen-hero__band grain" data-hero>
+        <div class="hero__cursor" aria-hidden="true"></div>
+        <p class="eyebrow">Free · Any UPI app · No uploads</p>
+        <h1 id="create-title">UPI <span class="grad-word">QR code</span> generator</h1>
+        <p class="gen-hero__sub">Turn your UPI ID into a payment QR code that customers can scan with any UPI app. Leave the amount empty for a counter code, or fix it for a fee or bill. Then test it, style it and download PNG or SVG.</p>
+      </div>
+<!-- GENERATOR:START -->
+      <form class="gen" data-generator novalidate>
+        <fieldset class="gen__content card">
+          <legend class="gen__legend"><span class="step">1</span>What's inside?</legend>
+          <div class="type-tabs" role="radiogroup" aria-label="QR code type">
+            <label class="type-chip" style="--a: var(--c-url)"><input type="radio" name="qr-type" value="url"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-link"/></svg></span>URL</label>
+            <label class="type-chip" style="--a: var(--c-text)"><input type="radio" name="qr-type" value="text"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"/></svg></span>Text</label>
+            <label class="type-chip" style="--a: var(--c-wifi)"><input type="radio" name="qr-type" value="wifi"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-wifi"/></svg></span>Wi-Fi</label>
+            <label class="type-chip" style="--a: var(--c-whatsapp)"><input type="radio" name="qr-type" value="whatsapp"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-whatsapp"/></svg></span>WhatsApp</label>
+            <label class="type-chip" style="--a: var(--c-upi)"><input type="radio" name="qr-type" value="upi" checked><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-upi"/></svg></span>UPI</label>
+            <label class="type-chip" style="--a: var(--c-phone)"><input type="radio" name="qr-type" value="phone"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-phone"/></svg></span>Phone</label>
+            <label class="type-chip" style="--a: var(--c-email)"><input type="radio" name="qr-type" value="email"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"/></svg></span>Email</label>
+            <label class="type-chip" style="--a: var(--c-sms)"><input type="radio" name="qr-type" value="sms"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sms"/></svg></span>SMS</label>
+            <label class="type-chip" style="--a: var(--c-contact)"><input type="radio" name="qr-type" value="contact"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-user"/></svg></span>Contact</label>
+            <label class="type-chip" style="--a: var(--c-location)"><input type="radio" name="qr-type" value="location"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-pin"/></svg></span>Location</label>
+            <label class="type-chip" style="--a: var(--c-deeplink)"><input type="radio" name="qr-type" value="social"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-globe"/></svg></span>Social</label>
+            <label class="type-chip" style="--a: var(--c-event)"><input type="radio" name="qr-type" value="event"><span class="chip-ic chip-ic--sm"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"/></svg></span>Event</label>
+          </div>
+
+          <div class="fields" data-fields="url" hidden>
+            <label class="field field--full"><span>Link or website</span><input name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="apnaqr.in" value="https://apnaqr.in"></label>
+          </div>
+          <div class="fields" data-fields="text" hidden>
+            <label class="field field--full"><span>Your text</span><textarea name="text" rows="3" placeholder="Anything you want to share"></textarea></label>
+          </div>
+          <div class="fields" data-fields="wifi" hidden>
+            <label class="field"><span>Network name (SSID)</span><input name="ssid" type="text" autocomplete="off" placeholder="Sharma Home 5G"></label>
+            <label class="field"><span>Password</span><input name="password" type="text" autocomplete="off" spellcheck="false" placeholder="••••••••"></label>
+            <label class="field"><span>Security</span>
+              <select name="security"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open)</option></select>
+            </label>
+            <label class="check"><input name="hidden" type="checkbox"><span>Hidden network</span></label>
+          </div>
+          <div class="fields" data-fields="whatsapp" hidden>
+            <label class="field"><span>WhatsApp number (with country code)</span><input name="waNumber" type="tel" autocomplete="tel" placeholder="91 98765 43210"></label>
+            <label class="field field--full"><span>Message (optional)</span><textarea name="waMessage" rows="2" placeholder="Hi! I saw your QR 👋"></textarea></label>
+          </div>
+          <div class="fields" data-fields="upi">
+            <label class="field"><span>UPI ID</span><input name="vpa" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourname@okbank"></label>
+            <label class="field"><span>Payee name</span><input name="payee" type="text" autocomplete="name" placeholder="Chai Point"></label>
+            <label class="field"><span>Amount in ₹ (optional)</span><input name="amount" type="text" inputmode="decimal" placeholder="50"></label>
+            <label class="field"><span>Note (optional)</span><input name="note" type="text" placeholder="Cutting chai"></label>
+          </div>
+          <div class="fields" data-fields="phone" hidden>
+            <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+          </div>
+          <div class="fields" data-fields="email" hidden>
+            <label class="field"><span>Email to</span><input name="emailTo" type="email" autocomplete="email" placeholder="hello@example.com"></label>
+            <label class="field"><span>Subject (optional)</span><input name="emailSubject" type="text"></label>
+            <label class="field field--full"><span>Message (optional)</span><textarea name="emailBody" rows="2"></textarea></label>
+          </div>
+          <div class="fields" data-fields="sms" hidden>
+            <label class="field"><span>Phone number</span><input name="smsNumber" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+            <label class="field field--full"><span>Message (optional)</span><textarea name="smsMessage" rows="2"></textarea></label>
+          </div>
+          <div class="fields" data-fields="contact" hidden>
+            <label class="field"><span>Full name</span><input name="cName" type="text" autocomplete="name" placeholder="Riya Sharma"></label>
+            <label class="field"><span>Phone</span><input name="cPhone" type="tel" autocomplete="tel"></label>
+            <label class="field"><span>Email</span><input name="cEmail" type="email" autocomplete="email"></label>
+            <label class="field"><span>Company</span><input name="cOrg" type="text" autocomplete="organization"></label>
+            <label class="field"><span>Address</span><input name="cAddress" type="text" autocomplete="street-address"></label>
+            <label class="field"><span>Website</span><input name="cWebsite" type="text" inputmode="url" autocomplete="url"></label>
+          </div>
+          <div class="fields" data-fields="location" hidden>
+            <label class="field"><span>Latitude</span><input name="lat" type="text" inputmode="decimal" placeholder="28.6139"></label>
+            <label class="field"><span>Longitude</span><input name="lng" type="text" inputmode="decimal" placeholder="77.2090"></label>
+            <label class="field"><span>Label (optional)</span><input name="geoLabel" type="text" placeholder="Shaadi venue"></label>
+            <button class="btn btn--soft btn--sm" type="button" data-geo><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-pin"/></svg>Use my location</button>
+          </div>
+          <div class="fields" data-fields="social" hidden>
+            <label class="field"><span>Platform</span>
+              <select name="platform"><option value="https://instagram.com/">Instagram</option><option value="https://youtube.com/@">YouTube</option><option value="https://facebook.com/">Facebook</option><option value="https://x.com/">X</option><option value="https://linkedin.com/in/">LinkedIn</option><option value="https://t.me/">Telegram</option></select>
+            </label>
+            <label class="field"><span>Username or profile link</span><input name="handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname"></label>
+          </div>
+          <div class="fields" data-fields="event" hidden>
+            <label class="field field--full"><span>Event name</span><input name="evTitle" type="text" placeholder="Annual meetup"></label>
+            <label class="field"><span>Starts</span><input name="evStart" type="datetime-local"></label>
+            <label class="field"><span>Ends (optional)</span><input name="evEnd" type="datetime-local"></label>
+            <label class="field"><span>Venue (optional)</span><input name="evLocation" type="text" placeholder="Hall A, City Centre"></label>
+            <label class="field"><span>Note (optional)</span><input name="evNotes" type="text"></label>
+          </div>
+        </fieldset>
+
+        <div class="gen__preview">
+          <div class="preview card">
+            <div class="preview__stage">
+              <div class="qr-frame" data-frame>
+                <span class="qr-frame__label" data-frame-label aria-hidden="true"></span>
+                <div class="preview__qr" data-qr-out role="img" aria-label="QR code preview">
+                  <noscript><p class="gen__hint">Turn on JavaScript to use the QR generator.</p></noscript>
+                </div>
+              </div>
+            </div>
+            <p class="preview__warn" data-contrast-warn hidden role="status"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-alert"/></svg>Hard to scan with this style</p>
+            <p class="preview__error" data-error hidden role="status"></p>
+            <div class="preview__actions">
+              <button type="button" class="btn btn--grad magnetic" data-download="png"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"/></svg>Download PNG</button>
+              <button type="button" class="btn btn--soft" data-download="svg">Download SVG</button>
+              <button type="button" class="btn btn--soft" data-share hidden><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-share"/></svg>Share</button>
+            </div>
+            <p class="preview__note"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>Made on your device. Nothing is uploaded or stored.</p>
+            <details class="payload">
+              <summary>See what's inside</summary>
+              <code data-payload></code>
+            </details>
+          </div>
+        </div>
+
+        <fieldset class="gen__style card">
+          <legend class="gen__legend"><span class="step">2</span>Make it yours</legend>
+          <p class="gen__label" id="tpl-label">Templates</p>
+          <div class="templates" role="group" aria-labelledby="tpl-label">
+            <button type="button" class="tpl" data-template="brand" style="--s1:#2D67E8;--s2:#0A1F66">Brand</button>
+            <button type="button" class="tpl" data-template="classic" style="--s1:#111827;--s2:#111827">Classic</button>
+            <button type="button" class="tpl" data-template="ocean" style="--s1:#1E3A8A;--s2:#2D67E8">Ocean</button>
+            <button type="button" class="tpl" data-template="sunset" style="--s1:#B91C1C;--s2:#C2410C">Sunset</button>
+            <button type="button" class="tpl" data-template="forest" style="--s1:#065F46;--s2:#047857">Forest</button>
+            <button type="button" class="tpl" data-template="royal" style="--s1:#4C1D95;--s2:#7C3AED">Royal</button>
+            <button type="button" class="tpl" data-template="midnight" style="--s1:#0F172A;--s2:#2D67E8">Midnight</button>
+            <button type="button" class="tpl" data-template="candy" style="--s1:#BE185D;--s2:#7E22CE">Candy</button>
+          </div>
+
+          <div class="seg-row">
+            <div class="seg-block">
+              <p class="gen__label" id="dots-label">Dots</p>
+              <div class="seg" role="radiogroup" aria-labelledby="dots-label">
+                <label><input type="radio" name="dot" value="square" checked><span>Square</span></label>
+                <label><input type="radio" name="dot" value="classy-rounded"><span>Fluid</span></label>
+                <label><input type="radio" name="dot" value="rounded"><span>Soft</span></label>
+                <label><input type="radio" name="dot" value="dots"><span>Dots</span></label>
+              </div>
+            </div>
+            <div class="seg-block">
+              <p class="gen__label" id="eyes-label">Eyes</p>
+              <div class="seg" role="radiogroup" aria-labelledby="eyes-label">
+                <label><input type="radio" name="eye" value="square" checked><span>Square</span></label>
+                <label><input type="radio" name="eye" value="rounded"><span>Rounded</span></label>
+                <label><input type="radio" name="eye" value="circle"><span>Circle</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="seg-block">
+            <p class="gen__label" id="fill-label">Colour</p>
+            <div class="seg seg--fit" role="radiogroup" aria-labelledby="fill-label">
+              <label><input type="radio" name="fill" value="solid" checked><span>Solid</span></label>
+              <label><input type="radio" name="fill" value="gradient"><span>Gradient</span></label>
+            </div>
+          </div>
+          <div class="colors">
+            <label class="color"><input type="color" name="fg1" value="#111827"><span>Dots</span></label>
+            <label class="color" data-grad-only hidden><input type="color" name="fg2" value="#2D67E8"><span>Dots end</span></label>
+            <label class="color"><input type="color" name="eyeColor" value="#111827"><span>Eyes</span></label>
+            <label class="color"><input type="color" name="bg" value="#FFFFFF"><span>Background</span></label>
+          </div>
+          <label class="check"><input type="checkbox" name="eyeMatch" checked><span>Eyes match the dots</span></label>
+
+          <div class="seg-block">
+            <p class="gen__label" id="frame-label">Frame</p>
+            <div class="seg" role="radiogroup" aria-labelledby="frame-label">
+              <label><input type="radio" name="frame" value="none" checked><span>None</span></label>
+              <label><input type="radio" name="frame" value="border"><span>Border</span></label>
+              <label><input type="radio" name="frame" value="bottom"><span>Label below</span></label>
+              <label><input type="radio" name="frame" value="top"><span>Label above</span></label>
+            </div>
+          </div>
+          <div class="frame-opts" data-frame-opts hidden>
+            <label class="color"><input type="color" name="frameColor" value="#2D67E8"><span>Frame</span></label>
+            <label class="field" data-frame-text-field><span>Label text</span><input name="frameText" type="text" maxlength="24" value="SCAN ME"></label>
+          </div>
+
+          <div class="logo-row">
+            <label class="btn btn--soft btn--sm file-btn">
+              <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-upload"/></svg>
+              <span data-logo-label>Add your logo</span>
+              <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm" data-logo-remove hidden>Remove logo</button>
+            <p class="gen__hint">Your logo stays on your device. It's never uploaded.</p>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="nudge">
+        <p><b>Scan codes on the go, with flash and offline history?</b> Get the free Apna QR app.</p>
+        <a class="play-badge play-badge--sm" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="161" height="48" loading="lazy" alt="Get it on Google Play"></a>
+      </div>
+<!-- GENERATOR:END -->
+      <ul class="trust__list">
+        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-qr"/></svg>12 QR types</li>
+        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download"/></svg>PNG &amp; SVG</li>
+        <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="upi-what">
+    <div class="container container--narrow prose tool-prose">
+      <h2 id="upi-what">What is a UPI QR code?</h2>
+      <p>A UPI QR code is a payment request in picture form. It stores your UPI ID (also called a VPA, such as <code>shopname@okaxis</code>) and your name. When a customer scans it with any UPI app, the app fills in your details, the customer enters the amount and their UPI PIN, and the money moves from their bank account to yours. You don't need a card machine, and the customer doesn't need your bank account number.</p>
+
+      <h2>How a UPI QR code works</h2>
+      <p>The code contains a short UPI payment link. This generator builds it in the standard form used by UPI apps:</p>
+      <p><code>upi://pay?pa=shopname@okaxis&amp;pn=Sharma%20Store&amp;am=50&amp;tn=Order%2012&amp;cu=INR</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part</th><th>Meaning</th><th>In this tool</th></tr></thead>
+          <tbody>
+            <tr><td><code>pa</code></td><td>Payee address: the UPI ID that receives the money</td><td>UPI ID (required)</td></tr>
+            <tr><td><code>pn</code></td><td>Payee name shown to the customer</td><td>Payee name</td></tr>
+            <tr><td><code>am</code></td><td>A fixed amount in rupees</td><td>Amount (optional)</td></tr>
+            <tr><td><code>tn</code></td><td>A short note for the payment</td><td>Note (optional)</td></tr>
+            <tr><td><code>cu</code></td><td>Currency</td><td>Always INR</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Open <b>See what's inside</b> under the preview to check the exact link in your code. The code is made in your browser: your UPI ID is not sent to our server, and Apna QR never handles payments.</p>
+
+      <h2>How to generate a UPI QR code</h2>
+      <ol>
+        <li>Copy your UPI ID from your UPI app's profile or “Receive money” screen and paste it above.</li>
+        <li>Add a payee name, such as your shop or your own name.</li>
+        <li>Leave <b>Amount</b> empty if customers will pay different amounts. Fill it in only for a fixed price, such as a class fee or an event ticket.</li>
+        <li>Add a note if it helps you identify payments, for example “Room 4 rent”.</li>
+        <li>Choose a style. A frame label such as “Scan &amp; pay” tells customers what the code is for.</li>
+        <li>Download PNG for printing or sharing, or SVG for a print shop.</li>
+      </ol>
+
+      <h2>How to test your UPI QR code</h2>
+      <p>Test before you print or share it. A typo in the UPI ID produces a code that scans perfectly but fails or pays the wrong person.</p>
+      <ol>
+        <li>Ask someone to scan the preview from their phone with a UPI app.</li>
+        <li>Check that the name the app shows is yours.</li>
+        <li>Make a ₹1 payment and confirm it arrives in your own bank account or app, not just on their screen.</li>
+        <li>Try a second UPI app to be sure.</li>
+        <li>After printing, scan the printed copy from a normal distance in the place where it will be used.</li>
+      </ol>
+
+      <h2>How businesses use UPI QR codes</h2>
+      <ul>
+        <li><b>Shop counters:</b> one code without an amount for every customer. Our guide <a href="/guides/how-to-create-upi-qr-code-for-shop/">how to create a UPI QR code for your shop</a> covers sizing, placement and daily checks.</li>
+        <li><b>Fixed fees:</b> tuition, parking, society maintenance or a workshop ticket, with the amount and a note filled in.</li>
+        <li><b>Invoices and bills:</b> a code printed on the bill with that bill's amount, so the customer pays the exact total.</li>
+        <li><b>Home deliveries:</b> a code on the delivery slip or bag for cash-free payment at the door.</li>
+        <li><b>All-in-one poster:</b> the <a href="/tools/business-kit/">Business QR Kit</a> puts UPI next to your WhatsApp, Google review, location and Wi-Fi codes.</li>
+      </ul>
+
+      <h2>Static and dynamic UPI QR codes</h2>
+      <p>In UPI, a <b>static</b> QR code is one fixed code that is used again and again, like the one on a shop counter. The customer enters the amount. A <b>dynamic</b> UPI QR code is created fresh for each bill by billing software or a payment terminal. It carries that bill's amount and an order reference, so the payment is matched to the bill automatically.</p>
+      <p>This tool makes static codes, with or without a fixed amount. That suits most small shops and individuals. If you need a new code with a unique reference for every bill, use the billing or POS system from your bank or payment provider. For QR codes in general (not just UPI), read <a href="/guides/static-vs-dynamic-qr-codes/">static vs dynamic QR codes</a>.</p>
+
+      <h2>Payment safety precautions</h2>
+      <div class="callout callout--warn">
+        <p><b>You never need to scan a QR code or enter your UPI PIN to receive money.</b> If someone sends you a QR code “to receive payment”, it is a scam.</p>
+      </div>
+      <ul>
+        <li><b>Customers:</b> before you enter your PIN, check that the name in your UPI app is the person or shop you mean to pay.</li>
+        <li><b>Shopkeepers:</b> confirm each payment in your own app, bank SMS or payment speaker. Don't rely on a customer's screen or screenshot.</li>
+        <li>Check your printed code every day for a sticker placed over it.</li>
+        <li>Never share your UPI PIN or an OTP with anyone, including people who claim to be from your bank or from Apna QR.</li>
+        <li>If you are cheated, call the national cyber crime helpline <b>1930</b> or report at <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>, and inform your bank immediately.</li>
+      </ul>
+      <p>More in <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Is it safe to scan UPI QR codes?</a> and <a href="/guides/qr-code-scams-and-safety-tips/">QR code scams and safety tips</a>.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><b>Typing the UPI ID by hand</b> instead of copying it. One wrong character breaks the code.</li>
+        <li><b>A fixed amount on a counter code,</b> which forces customers to edit it.</li>
+        <li><b>A rupee symbol or comma in the amount.</b> Enter plain numbers such as <code>50</code> or <code>49.99</code>; the tool tells you if the format is wrong.</li>
+        <li><b>Pale colours or a large logo</b> that make the code slow to scan. Keep dark dots on a light background.</li>
+        <li><b>Printing too small.</b> A counter code should be at least 5 cm square. See the <a href="/guides/qr-code-size-and-printing-guide/">printing guide</a>.</li>
+        <li><b>Not testing</b> with a real ₹1 payment.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is this UPI QR code generator free?</summary>
+          <p>Yes. There is no sign-up, no watermark and no commission. Payments go directly through UPI to your bank; Apna QR is not part of the payment.</p>
+        </details>
+        <details>
+          <summary>Which apps can scan it?</summary>
+          <p>Any UPI app that supports scan and pay. The code follows the standard UPI payment link format, so it isn't tied to a particular app.</p>
+        </details>
+        <details>
+          <summary>Does the code expire?</summary>
+          <p>No. It keeps working as long as your UPI ID is active and linked to a bank account.</p>
+        </details>
+        <details>
+          <summary>Can I use a personal UPI ID for my shop?</summary>
+          <p>It will work, but check your bank's or UPI app's terms for business use. Business and merchant accounts usually add payment alerts and reports that make daily accounting easier.</p>
+        </details>
+        <details>
+          <summary>Why does the customer's app show a different name from the one I typed?</summary>
+          <p>Many UPI apps show the name registered with the bank for your UPI ID. That is a safety feature. Print the account holder's name near the code so customers know what to expect.</p>
+        </details>
+        <details>
+          <summary>Is my UPI ID stored anywhere?</summary>
+          <p>No. The code is made inside your browser, and we don't keep the codes you create.</p>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <ul>
+        <li><a href="/tools/business-kit/">Business QR Kit</a>: a printable A4 shop poster with UPI and more.</li>
+        <li><a href="/tools/print-studio/">QR Print Studio</a>: print your code on stickers, labels or a table stand.</li>
+        <li><a href="/scan/">QR scanner</a>: check what any code contains.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ad: horizontal ad 1, below the QR generator. Shown by /assets/js/ads.js (real on apnaqr.in, demo on localhost) -->
+  <aside class="ad-slot" data-ad-slot-key="horizontal-1" aria-label="Advertisement" hidden>
+    <div class="container">
+      <div class="ad-slot__box">
+        <p class="ad-slot__label">Advertisement</p>
+        <ins class="adsbygoogle ad-slot__unit" style="display:block" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <section class="footer__app grain" aria-labelledby="footer-app-title">
+      <div class="footer__app-copy">
+        <p class="footer__eyebrow"><img src="/assets/img/app-icon.webp" width="28" height="28" loading="lazy" alt="">Free Android app</p>
+        <h2 id="footer-app-title">Take Apna QR with you</h2>
+        <p>Scan with flash, keep your history offline, and use every tool on this site with no limits. In 6 languages, with no sign-up.</p>
+        <a class="play-badge magnetic" href="https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&amp;referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dfooter" rel="noopener"><img src="/assets/img/google-play-badge.webp" width="188" height="56" loading="lazy" alt="Get Apna QR on Google Play"></a>
+      </div>
+      <figure class="footer__qr">
+        <img src="/assets/img/play-qr.svg" width="132" height="132" loading="lazy" alt="QR code that opens Apna QR on Google Play">
+        <figcaption>Scan to install</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Apna QR home"><img src="/assets/img/logo-mark.svg" width="34" height="34" alt=""><span>Apna QR</span></a>
+        <p>Free QR code generator, scanner and print tools, plus the Apna QR app for Android.</p>
+        <ul class="footer__trust">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud-off"/></svg>Nothing uploaded</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg>No sign-up</li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg>No watermark</li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-create">
+        <h2 id="f-create">Create</h2>
+        <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
+        <a href="/tools/bulk-create/">Bulk create</a>
+        <a href="/tools/business-kit/">Business QR Kit</a>
+        <a href="/tools/">All free tools</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-scan">
+        <h2 id="f-scan">Scan &amp; print</h2>
+        <a href="/scan/">Scan QR</a>
+        <a href="/scan/#batch">Batch scan</a>
+        <a href="/tools/print-studio/">Print Studio</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-learn">
+        <h2 id="f-learn">Learn</h2>
+        <a href="/guides/">All guides</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
+        <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-company">
+        <h2 id="f-company">Company</h2>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://play.google.com/store/apps/dev?id=8676474932665421959" rel="noopener" target="_blank">More Apps</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__legal">© <span data-year>2026</span> Apna QR · Made with 💙 in India</p>
+      <a class="footer__top" href="#main">Back to top<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+<canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+</body>
+</html>

@@ -31,6 +31,32 @@
 <script src="/assets/js/qr-core.js" defer></script>
 <script src="/assets/js/bulk.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://apnaqr.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://apnaqr.in/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bulk create",
+      "item": "https://apnaqr.in/tools/bulk-create/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#bulk">Skip to content</a>
@@ -42,11 +68,11 @@
       <span>Apna QR</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="/#create">QR generator</a>
+      <a href="/create/">QR generator</a>
       <a href="/scan/">Scan QR</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/about.html">About</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
@@ -64,6 +90,7 @@
 <main id="main">
   <section class="tool-hero" aria-labelledby="bulk-title">
     <div class="container">
+      <nav class="breadcrumb tool-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><span aria-current="page">Bulk create</span></li></ol></nav>
       <div class="tool-hero__band grain" data-hero>
         <div class="hero__cursor" aria-hidden="true"></div>
         <p class="eyebrow">Free · Up to 500 codes · No uploads</p>
@@ -118,6 +145,43 @@
         <li>For links, include <code>https://</code>. Phone cameras then open them straight away.</li>
         <li>Test a few printed codes with your phone before you print the whole batch.</li>
       </ul>
+
+      <h2>What people use bulk QR codes for</h2>
+      <ul>
+        <li><b>Stock and asset labels:</b> one code per product code (SKU), tool or computer, printed on label sheets.</li>
+        <li><b>Restaurant tables and hotel rooms:</b> a code per table or room number, so your ordering or service system knows where a request comes from.</li>
+        <li><b>Classes and events:</b> roll numbers, ticket IDs or seat numbers for quick check-in with <a href="/scan/#batch">Batch scan</a>.</li>
+        <li><b>Product pages:</b> one link per product for packaging or shelf tags.</li>
+        <li><b>File and parcel tracking:</b> a reference number per file, box or parcel.</li>
+      </ul>
+
+      <h2>Getting your list from Excel or Google Sheets</h2>
+      <p>Select one column in your spreadsheet, copy it and paste it into the box. Each cell becomes one line, and so one QR code. Empty lines are skipped, and a line that appears twice is made only once. If you need more than 500 codes, split the list and run it in parts.</p>
+
+      <h2>What you get</h2>
+      <p><b>Download ZIP</b> gives one PNG per line, named after its text, at the size you picked: 512 px for screens and small labels, 1024 px for most printing, 2048 px for large prints. With <b>Print the text under each code</b> ticked, each image carries its text in a label frame, so printed codes are easy to tell apart. <b>Print them</b> sends the codes to the Print Studio for A4 sheets, labels or stickers.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can I make a different type of code for each line, like Wi-Fi or UPI?</summary>
+          <p>Each line is encoded exactly as written. Links and plain text work best. For a Wi-Fi, UPI or WhatsApp code, make it in the <a href="/create/">generator</a>, which builds the correct format for you.</p>
+        </details>
+        <details>
+          <summary>Is my list uploaded?</summary>
+          <p>No. Codes, images and the ZIP file are made in your browser.</p>
+        </details>
+        <details>
+          <summary>Why is a line missing from the ZIP?</summary>
+          <p>It was a duplicate of an earlier line, or it was past the 500-line limit. The counter under the box shows how many codes are ready.</p>
+        </details>
+      </div>
+
+      <h2>Related</h2>
+      <ul>
+        <li><a href="/guides/qr-codes-on-product-packaging/">How to create QR codes for product packaging</a></li>
+        <li><a href="/guides/qr-code-size-and-printing-guide/">QR code size and printing guide</a></li>
+      </ul>
     </div>
   </section>
 
@@ -159,6 +223,7 @@
       <nav class="footer__col" aria-labelledby="f-create">
         <h2 id="f-create">Create</h2>
         <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
         <a href="/tools/bulk-create/">Bulk create</a>
         <a href="/tools/business-kit/">Business QR Kit</a>
         <a href="/tools/">All free tools</a>
@@ -172,8 +237,9 @@
       <nav class="footer__col" aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <a href="/guides/">All guides</a>
-        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
-        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
         <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
       </nav>
       <nav class="footer__col" aria-labelledby="f-company">

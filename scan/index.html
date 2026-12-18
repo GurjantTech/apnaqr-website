@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scan QR Code Online with Camera or Image | Apna QR</title>
-<meta name="description" content="Scan a QR code online with your camera, a screenshot or a photo. Batch scan many codes, count repeats and export CSV. Free, private and runs 100% in your browser.">
+<meta name="description" content="Scan a QR code online with your camera or an image, and see what it holds before opening it. Batch scan to CSV, plus barcodes in supported browsers.">
 <link rel="canonical" href="https://apnaqr.in/scan/">
 <meta name="theme-color" content="#2D67E8">
 <meta name="color-scheme" content="light dark">
@@ -31,6 +31,26 @@
 <script src="/assets/js/qr-core.js" defer></script>
 <script src="/assets/js/scan.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://apnaqr.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "QR scanner",
+      "item": "https://apnaqr.in/scan/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#scanner">Skip to content</a>
@@ -42,11 +62,11 @@
       <span>Apna QR</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="/#create">QR generator</a>
+      <a href="/create/">QR generator</a>
       <a href="/scan/">Scan QR</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/about.html">About</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
@@ -64,6 +84,7 @@
 <main id="main">
   <section class="tool-hero" aria-labelledby="scan-title">
     <div class="container">
+      <nav class="breadcrumb tool-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">QR scanner</span></li></ol></nav>
       <div class="tool-hero__band grain" data-hero>
         <div class="hero__cursor" aria-hidden="true"></div>
         <p class="eyebrow">Free · Private · Nothing uploaded</p>
@@ -142,6 +163,7 @@
               <li>Hold the code flat and fill about half the frame.</li>
               <li>Tap <b>Flash</b> in low light (phones that support it).</li>
               <li>For a code in a screenshot, use <b>Scan an image</b> or paste it here.</li>
+              <li>Product barcodes are read too in Chrome on Android and other browsers with a built-in barcode reader.</li>
             </ul>
           </div>
         </aside>
@@ -158,6 +180,56 @@
       <p>Switch to <b>Batch scan</b> to read many codes without stopping, for example while counting stock, checking in guests or collecting product codes. Each new code joins the list. A code you already scanned is counted as a repeat instead of being added twice. When you finish, export a CSV for Excel or Google Sheets, or send the codes to the <a href="/tools/print-studio/">Print Studio</a>.</p>
       <h2>Is it safe?</h2>
       <p>Everything happens inside your browser. The camera feed and your images are never uploaded. Before you open a link, check the address shown on the result card. Before you pay by UPI, make sure the payee name is the one you expect. Read our guide on <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">scanning UPI QR codes safely</a>.</p>
+
+      <h2>What you see after a scan</h2>
+      <p>Apna QR reads the code and shows a result card <b>before</b> anything opens, so you can check it first. The card shows the type of code and its details, with buttons for the matching action:</p>
+      <ul>
+        <li><b>Link:</b> the full web address, with a warning for risky link types such as plain <code>http://</code>. Read the domain before you tap Open.</li>
+        <li><b>UPI payment:</b> the payee name and UPI ID. Your UPI app opens only when you choose to pay, and you enter the amount and PIN there.</li>
+        <li><b>Wi-Fi:</b> the network name and password, ready to copy.</li>
+        <li><b>Contact, event, location, phone, email or SMS:</b> the details, with buttons to save, add to calendar, open in Maps, call or write.</li>
+        <li><b>Plain text:</b> the text, ready to copy.</li>
+      </ul>
+
+      <h2>Can it scan barcodes?</h2>
+      <p>Yes, in browsers that have a built-in barcode reader, such as Chrome on Android. There, the web scanner also reads common product and shipping barcodes: EAN-13, EAN-8, UPC-A, UPC-E, Code 128 and Code 39, as well as Data Matrix, PDF417 and Aztec codes. A barcode result shows the number or text it contains, which you can copy or collect in batch mode for a stock count.</p>
+      <p>Other browsers, including Safari on iPhone and most desktop browsers, read QR codes only. For every barcode type on every Android phone, with flash and an offline history, use the free Apna QR app.</p>
+
+      <h2>When a code won't scan</h2>
+      <ul>
+        <li><b>Camera blocked:</b> allow camera access for apnaqr.in in your browser's site settings, then reload. Or use <b>Scan an image</b>.</li>
+        <li><b>Blurry or tiny code:</b> move closer or further until the camera focuses, and fill about half the frame.</li>
+        <li><b>Glare:</b> tilt the code or the phone slightly to move the reflection.</li>
+        <li><b>Code on your own screen:</b> take a screenshot and use <b>Scan an image</b>. See <a href="/guides/how-to-scan-a-qr-code-from-a-screenshot/">how to scan a QR code from a screenshot</a>.</li>
+        <li>Still nothing? The code itself may be the problem. Our guide <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a> lists the usual causes.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does it work on iPhone?</summary>
+          <p>Yes, in Safari and other iPhone browsers, for QR codes. Allow camera access when asked. If the camera doesn't start, use Scan an image with a photo or screenshot.</p>
+        </details>
+        <details>
+          <summary>Are my scans saved?</summary>
+          <p>No. Results stay on the page until you leave or clear them. Batch results are kept only in this page, and are lost when you leave or reload it, so export the CSV first.</p>
+        </details>
+        <details>
+          <summary>Can I scan several codes in one image?</summary>
+          <p>The scanner reads one code per image. For many codes, use Batch scan with the camera and point it at each code in turn.</p>
+        </details>
+        <details>
+          <summary>Does it open links automatically?</summary>
+          <p>No. You always see the content first and choose the action yourself.</p>
+        </details>
+      </div>
+
+      <h2>Related</h2>
+      <ul>
+        <li><a href="/guides/qr-code-scams-and-safety-tips/">QR code scams in India and how to stay safe</a></li>
+        <li><a href="/tools/print-studio/">QR Print Studio</a>: print the codes you collected in batch mode.</li>
+        <li><a href="/create/">QR code generator</a>: make your own codes.</li>
+      </ul>
     </div>
   </section>
 
@@ -199,6 +271,7 @@
       <nav class="footer__col" aria-labelledby="f-create">
         <h2 id="f-create">Create</h2>
         <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
         <a href="/tools/bulk-create/">Bulk create</a>
         <a href="/tools/business-kit/">Business QR Kit</a>
         <a href="/tools/">All free tools</a>
@@ -212,8 +285,9 @@
       <nav class="footer__col" aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <a href="/guides/">All guides</a>
-        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
-        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
         <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
       </nav>
       <nav class="footer__col" aria-labelledby="f-company">

@@ -223,7 +223,11 @@
   function decoderReady() {
     if ('BarcodeDetector' in window && !detector) {
       return window.BarcodeDetector.getSupportedFormats().then(function (f) {
-        if (f.indexOf('qr_code') !== -1) detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        // QR first; product and shipping barcodes too where the browser's detector supports them
+        // (Chrome on Android, ChromeOS and macOS). The jsQR fallback reads QR codes only.
+        var wanted = ['qr_code', 'ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'data_matrix', 'pdf417', 'aztec'];
+        var formats = wanted.filter(function (x) { return f.indexOf(x) !== -1; });
+        if (f.indexOf('qr_code') !== -1) detector = new window.BarcodeDetector({ formats: formats });
       }).catch(function () {}).then(function () { return loadScript(DECODER); });
     }
     return loadScript(DECODER);
@@ -253,7 +257,11 @@
     var h = source.videoHeight || source.naturalHeight || source.height;
     if (!w || !h) return Promise.resolve(null);
     var viaDetector = detector
-      ? detector.detect(source).then(function (codes) { return codes.length ? codes[0].rawValue : null; }).catch(function () { return null; })
+      ? detector.detect(source).then(function (codes) {
+          if (!codes.length) return null;
+          var qrCode = codes.filter(function (c) { return c.format === 'qr_code'; })[0];
+          return (qrCode || codes[0]).rawValue;
+        }).catch(function () { return null; })
       : Promise.resolve(null);
     return viaDetector.then(function (text) {
       if (text || !window.jsQR) return text;

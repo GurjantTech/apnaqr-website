@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apna QR – Free QR Code Generator &amp; Scanner App</title>
-<meta name="description" content="Make a free QR code for links, text, Wi-Fi, WhatsApp, UPI, phone, email, SMS, contacts, locations, social profiles and events. Custom colours, dots, eyes, frames and logo. Download PNG or SVG. Runs 100% in your browser. Plus the Apna QR app for Android.">
+<meta name="description" content="Free QR code generator, scanner and print tools for India. Make UPI, WhatsApp, Wi-Fi and link QR codes with your logo. Runs in your browser, nothing uploaded.">
 <link rel="canonical" href="https://apnaqr.in/">
 <link rel="alternate" href="android-app://com.app.apnaqrscanner/https/apnaqr.in/">
 <meta name="theme-color" content="#2D67E8">
@@ -38,6 +38,33 @@
 <script src="/assets/js/qr-core.js" defer></script>
 <script src="/assets/js/generator.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apnaqr.in/#organization",
+  "name": "Apna QR",
+  "url": "https://apnaqr.in/",
+  "logo": "https://apnaqr.in/assets/img/icon-512.png",
+  "email": "gtech10926@gmail.com",
+  "sameAs": [
+    "https://play.google.com/store/apps/dev?id=8676474932665421959"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://apnaqr.in/#website",
+  "name": "Apna QR",
+  "url": "https://apnaqr.in/",
+  "inLanguage": "en-IN",
+  "publisher": {
+    "@id": "https://apnaqr.in/#organization"
+  }
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,8 +110,10 @@
     { "@type": "Question", "name": "Does the app upload my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Codes are read on your phone, and your scan and create history stays in a database on your device. We don't run a server that stores your codes." } },
     { "@type": "Question", "name": "Why ads?", "acceptedAnswer": { "@type": "Answer", "text": "Ads keep Apna QR free. You see a small banner, and a short video only when you choose to unlock something. In the EEA and UK you are asked for consent before any personalised ads." } },
     { "@type": "Question", "name": "What are premium templates?", "acceptedAnswer": { "@type": "Answer", "text": "A few QR style templates in the app are premium. Watch one short video and they unlock for the rest of the session. No payment needed." } },
-    { "@type": "Question", "name": "Which barcodes are supported?", "acceptedAnswer": { "@type": "Answer", "text": "QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar and ITF." } },
+    { "@type": "Question", "name": "Which barcodes does the app support?", "acceptedAnswer": { "@type": "Answer", "text": "QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar and ITF." } },
     { "@type": "Question", "name": "How to scan from gallery?", "acceptedAnswer": { "@type": "Answer", "text": "On the scan screen, tap the gallery button and pick a photo or screenshot. Apna QR reads the code on your phone; the image is never uploaded." } },
+    { "@type": "Question", "name": "Can the website scan barcodes?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in browsers with a built-in barcode reader, such as Chrome on Android: the web scanner reads EAN, UPC, Code 128, Code 39, Data Matrix, PDF417 and Aztec codes as well as QR codes. Other browsers, including Safari on iPhone, read QR codes only. The Android app reads all supported barcodes on any phone." } },
+    { "@type": "Question", "name": "Who makes Apna QR?", "acceptedAnswer": { "@type": "Answer", "text": "Apna QR is made by an independent app developer in India, who also builds the Apna QR Android app." } },
     { "@type": "Question", "name": "Is UPI scanning safe?", "acceptedAnswer": { "@type": "Answer", "text": "Apna QR only reads the UPI code and opens the UPI app you pick. It never sees your PIN or touches your money. Always check the payee name in your UPI app before paying; Apna QR reminds you every time." } }
   ]
 }
@@ -127,7 +156,7 @@
         <div class="hero__cursor" aria-hidden="true"></div>
         <p class="eyebrow">Free · No sign-up · No uploads</p>
         <h1 id="home-title">Free <span class="grad-word">QR code</span> generator, scanner &amp; tools</h1>
-        <p class="gen-hero__sub">Create, scan, print and share QR codes. Pick a tool to start. Everything runs in your browser.</p>
+        <p class="gen-hero__sub">Make, scan and print QR codes for UPI payments, WhatsApp, Wi-Fi, menus, packaging and more. Pick a tool to start. Everything runs in your browser.</p>
       </div>
       <ul class="tools-grid tools-grid--home">
         <li><a class="tool-card tool-card--featured" href="#create" style="--a: var(--c-url)">
@@ -369,6 +398,106 @@
   </aside>
 
 
+  <!-- What each tool does -->
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">What Apna QR offers</p>
+        <h2 id="what-title">Free QR tools that solve everyday jobs</h2>
+        <p class="section__sub">Apna QR is a set of free tools for making, scanning and printing QR codes, built around how people in India actually use them: UPI payments, WhatsApp orders, shop posters and Wi-Fi for guests. No account, no watermark, and nothing you type leaves your device.</p>
+      </div>
+      <div class="info-grid info-grid--3">
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-url)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-qr"/></svg></span>QR code generator</h3>
+          <p>Twelve types of code: links, text, Wi-Fi, WhatsApp, UPI, phone, email, SMS, contact cards, locations, social profiles and calendar events. Style them with templates, colours, frames and your logo, check the content, then download PNG or SVG.</p>
+          <a class="info-card__link" href="/create/">Make a QR code →</a>
+        </article>
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-upi)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-upi"/></svg></span>UPI QR generator</h3>
+          <p>Turn your UPI ID into a payment code that works with any UPI app, with or without a fixed amount. The page explains how UPI codes work, how to test one with a ₹1 payment, and how to avoid payment scams.</p>
+          <a class="info-card__link" href="/create/upi/">Make a UPI QR code →</a>
+        </article>
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-deeplink)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-scan"/></svg></span>QR and barcode scanner</h3>
+          <p>Scan with your camera, or read a code from a screenshot or photo. You see what the code contains, with safety warnings, before anything opens. In Chrome on Android it reads product barcodes too, and batch mode collects many codes into a CSV.</p>
+          <a class="info-card__link" href="/scan/">Open the scanner →</a>
+        </article>
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-whatsapp)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-whatsapp"/></svg></span>Business QR Kit</h3>
+          <p>One printable A4 poster for your counter with UPI payment, WhatsApp, Google review, shop location and Wi-Fi codes, each clearly labelled. Add your shop name, logo and colour, and pick from six designs.</p>
+          <a class="info-card__link" href="/tools/business-kit/">Make a shop poster →</a>
+        </article>
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-wifi)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-sparkles"/></svg></span>Bulk QR generator</h3>
+          <p>Paste a list of links, product codes, table numbers or ticket IDs and get a QR code for every line, up to 500 at a time. Download them as a ZIP of PNG files or send them straight to the Print Studio.</p>
+          <a class="info-card__link" href="/tools/bulk-create/">Create in bulk →</a>
+        </article>
+        <article class="info-card">
+          <h3><span class="chip-ic chip-ic--sm" style="--a: var(--c-contact)"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-image"/></svg></span>QR Print Studio</h3>
+          <p>Lay out many codes with captions on A4 sheets, standard 21-up label sheets, 45 mm round stickers or a folding table stand. Print at actual size or download a PDF for a print shop.</p>
+          <a class="info-card__link" href="/tools/print-studio/">Open Print Studio →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">Who uses Apna QR</p>
+        <h2 id="who-title">Made for shops, homes and everyone in between</h2>
+      </div>
+      <div class="info-grid info-grid--3">
+        <article class="info-card">
+          <h3>Shops and kirana stores</h3>
+          <ul><li>A UPI code for the counter</li><li>WhatsApp for repeat orders</li><li>A Google review code at billing</li></ul>
+          <a class="info-card__link" href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop →</a>
+        </article>
+        <article class="info-card">
+          <h3>Restaurants and cafés</h3>
+          <ul><li>A menu code on table stands</li><li>Guest Wi-Fi without spelling the password</li><li>Reviews on the bill folder</li></ul>
+          <a class="info-card__link" href="/guides/qr-code-menu-for-restaurants/">QR menus that work →</a>
+        </article>
+        <article class="info-card">
+          <h3>Homes and homestays</h3>
+          <ul><li>A Wi-Fi code for guests</li><li>A location code for wedding cards</li><li>Contact cards for the family</li></ul>
+          <a class="info-card__link" href="/guides/how-to-make-a-wifi-qr-code/">Make a Wi-Fi QR code →</a>
+        </article>
+        <article class="info-card">
+          <h3>Tutors, schools and events</h3>
+          <ul><li>A UPI code with a fixed fee</li><li>Calendar codes for classes and events</li><li>Batch scan for check-in</li></ul>
+          <a class="info-card__link" href="/scan/#batch">Try batch scan →</a>
+        </article>
+        <article class="info-card">
+          <h3>Small brands and home businesses</h3>
+          <ul><li>Codes on labels, jars and boxes</li><li>Recipe, how-to and reorder links</li><li>Round stickers from your own printer</li></ul>
+          <a class="info-card__link" href="/guides/qr-codes-on-product-packaging/">QR codes on packaging →</a>
+        </article>
+        <article class="info-card">
+          <h3>Offices and stockrooms</h3>
+          <ul><li>Asset and file labels in bulk</li><li>Stock counts with batch scan and CSV</li><li>Guest Wi-Fi at reception</li></ul>
+          <a class="info-card__link" href="/tools/bulk-create/">Make labels in bulk →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get started -->
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="kicker">Get started</p>
+        <h2 id="start-title">From idea to printed code in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Pick a tool</h3><p>One code? Use the <a href="#create">generator</a>. A shop poster? The <a href="/tools/business-kit/">Business QR Kit</a>. A whole list? <a href="/tools/bulk-create/">Bulk create</a>.</p></li>
+        <li><h3>Fill in and check</h3><p>Type your details and watch the preview. Open “See what's inside” and scan it with your phone to be sure it does the right thing.</p></li>
+        <li><h3>Download, print, test</h3><p>Save a PNG or SVG, or print sheets and stickers. Scan one printed copy where it will be used before printing the rest.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- 3. Apna QR app -->
   <section class="section" id="scanner" aria-labelledby="scanner-title">
     <div class="container">
@@ -414,19 +543,23 @@
     </div>
   </aside>
 
-  <!-- Guides -->
+  <!-- Guides / educational resources -->
   <section class="section" id="guides" aria-labelledby="guides-title">
-    <div class="container container--narrow">
+    <div class="container">
       <div class="section__head reveal">
         <p class="kicker">Guides</p>
         <h2 id="guides-title">Learn to use QR codes well</h2>
+        <p class="section__sub">Practical guides on making codes that scan, using them in your business, and staying safe from QR and UPI scams.</p>
       </div>
-      <ul class="guide-list reveal">
-        <li class="guide-card"><a href="/guides/is-it-safe-to-scan-upi-qr-codes/"><h3>Is it safe to scan UPI QR codes?</h3><p>The common QR payment scams in India and five checks to make before you pay.</p><span class="guide-card__meta">7 min read</span></a></li>
-        <li class="guide-card"><a href="/guides/how-to-make-a-wifi-qr-code/"><h3>How to make a Wi-Fi QR code</h3><p>Let guests join your Wi-Fi in one tap, without weakening your network's security.</p><span class="guide-card__meta">6 min read</span></a></li>
-        <li class="guide-card"><a href="/guides/qr-code-size-and-printing-guide/"><h3>QR code size and printing guide</h3><p>How big to print, which colours scan best, and how to test before printing.</p><span class="guide-card__meta">7 min read</span></a></li>
+      <ul class="guide-list guide-list--2 reveal">
+        <li class="guide-card"><a href="/guides/how-to-create-upi-qr-code-for-shop/"><h3>How to create a UPI QR code for your shop</h3><p>Get or make a counter code, test it, place it and protect it from sticker fraud.</p><span class="guide-card__meta">For businesses · 9 min read</span></a></li>
+        <li class="guide-card"><a href="/guides/qr-code-scams-and-safety-tips/"><h3>QR code scams in India and how to stay safe</h3><p>The tricks fraudsters use and the habits that stop them, for you and your family.</p><span class="guide-card__meta">Safety · 10 min read</span></a></li>
+        <li class="guide-card"><a href="/guides/qr-code-not-scanning/"><h3>QR code not scanning? How to fix it</h3><p>Find the cause by symptom: contrast, size, printing, content or the phone.</p><span class="guide-card__meta">Troubleshooting · 10 min read</span></a></li>
+        <li class="guide-card"><a href="/guides/whatsapp-qr-code-for-business/"><h3>WhatsApp QR code for your business</h3><p>Number format, ready-typed messages for orders and bookings, and handling chats.</p><span class="guide-card__meta">For businesses · 8 min read</span></a></li>
+        <li class="guide-card"><a href="/guides/how-to-make-a-wifi-qr-code/"><h3>How to make a Wi-Fi QR code</h3><p>Let guests join your Wi-Fi in one tap, without weakening your network's security.</p><span class="guide-card__meta">At home · 6 min read</span></a></li>
+        <li class="guide-card"><a href="/guides/qr-code-size-and-printing-guide/"><h3>QR code size and printing guide</h3><p>How big to print, which colours scan best, and how to test before printing.</p><span class="guide-card__meta">Printing · 7 min read</span></a></li>
       </ul>
-      <p class="guide-more reveal"><a href="/guides/">See all guides →</a></p>
+      <p class="guide-more reveal"><a href="/guides/">See all 13 guides →</a></p>
     </div>
   </section>
 
@@ -467,12 +600,20 @@
           <p>A few QR style templates in the app are premium. Watch one short video and they unlock for the rest of the session. No payment needed.</p>
         </details>
         <details>
-          <summary>Which barcodes are supported?</summary>
+          <summary>Which barcodes does the app support?</summary>
           <p>QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar and ITF.</p>
         </details>
         <details>
           <summary>How to scan from gallery?</summary>
           <p>On the scan screen, tap the gallery button and pick a photo or screenshot. Apna QR reads the code on your phone; the image is never uploaded.</p>
+        </details>
+        <details>
+          <summary>Can the website scan barcodes?</summary>
+          <p>Yes, in browsers with a built-in barcode reader, such as Chrome on Android: the web scanner reads EAN, UPC, Code 128, Code 39, Data Matrix, PDF417 and Aztec codes as well as QR codes. Other browsers, including Safari on iPhone, read QR codes only. The Android app reads all supported barcodes on any phone.</p>
+        </details>
+        <details>
+          <summary>Who makes Apna QR?</summary>
+          <p>Apna QR is made by an independent app developer in India, who also builds the Apna QR Android app. Read more on our <a href="/about.html">About page</a> or <a href="/contact.html">contact us</a>.</p>
         </details>
         <details>
           <summary>Is UPI scanning safe?</summary>
@@ -513,6 +654,7 @@
       <nav class="footer__col" aria-labelledby="f-create">
         <h2 id="f-create">Create</h2>
         <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
         <a href="/tools/bulk-create/">Bulk create</a>
         <a href="/tools/business-kit/">Business QR Kit</a>
         <a href="/tools/">All free tools</a>
@@ -526,8 +668,9 @@
       <nav class="footer__col" aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <a href="/guides/">All guides</a>
-        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
-        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
         <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
       </nav>
       <nav class="footer__col" aria-labelledby="f-company">

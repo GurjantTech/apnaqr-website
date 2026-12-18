@@ -170,14 +170,24 @@
   }
 
   /* ---------- App prompt after free web exports ----------
-     Each browser session gets FREE_PER_SESSION downloads / prints / shares on the web. After that, every
-     export first shows the Apna QR app (where the same feature is free without limits).
-     HARD_LIMIT = true blocks further web exports; false lets people continue on the web. */
+     Each browser session gets FREE_PER_SESSION downloads / prints / shares on the web. The next export
+     first suggests the Apna QR app once; after "Continue on the web" the visitor is not asked again in
+     that session (a prompt on every click is intrusive).
+     HARD_LIMIT = true blocks further web exports (and asks every time); false lets people continue. */
   var FREE_PER_SESSION = 2;
   var HARD_LIMIT = false;
   var EXPORTS_KEY = 'apnaqr-exports';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.app.apnaqrscanner&referrer=utm_source%3Dapnaqr.in%26utm_medium%3Dexport_limit';
-  var memCount = 0; // fallback when sessionStorage is blocked
+  var PROMPTED_KEY = 'apnaqr-app-prompted';
+  var memCount = 0, memPrompted = false; // fallbacks when sessionStorage is blocked
+
+  function wasPrompted() {
+    try { return sessionStorage.getItem(PROMPTED_KEY) === '1'; } catch (e) { return memPrompted; }
+  }
+  function markPrompted() {
+    memPrompted = true;
+    try { sessionStorage.setItem(PROMPTED_KEY, '1'); } catch (e) { /* use memPrompted */ }
+  }
 
   function exportsUsed() {
     try { return parseInt(sessionStorage.getItem(EXPORTS_KEY), 10) || 0; } catch (e) { return memCount; }
@@ -218,11 +228,13 @@
 
   /** Call before a download / print / share. Resolves true to go ahead, false if the visitor went to the app. */
   function gate(feature) {
-    if (exportsUsed() < FREE_PER_SESSION) { countExport(); return Promise.resolve(true); }
+    if (exportsUsed() < FREE_PER_SESSION || (!HARD_LIMIT && wasPrompted())) { countExport(); return Promise.resolve(true); }
+    markPrompted();
     if (!dialog) buildDialog();
-    dialog.querySelector('[data-gate-title]').textContent = 'Keep going in the free Apna QR app';
-    dialog.querySelector('[data-gate-sub]').textContent = 'You have used your ' + FREE_PER_SESSION + ' free web downloads for this visit. ' +
-      'In the Android app, ' + (feature || 'this') + ' is free with no limits.';
+    dialog.querySelector('[data-gate-title]').textContent = HARD_LIMIT ? 'Keep going in the free Apna QR app' : 'Making a lot of QR codes?';
+    dialog.querySelector('[data-gate-sub]').textContent = HARD_LIMIT
+      ? 'You have used your ' + FREE_PER_SESSION + ' free web downloads for this visit. In the Android app, ' + (feature || 'this') + ' is free with no limits.'
+      : 'The free Apna QR app for Android has every tool on this site and works offline. Or keep going here; we won\'t ask again during this visit.';
     dialog.querySelector('[data-gate-continue]').hidden = HARD_LIMIT;
     if (resolveDialog) resolveDialog(false);
     return new Promise(function (resolve) {

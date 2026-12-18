@@ -513,6 +513,15 @@
 
   /* ---------- Boot ---------- */
   setBusy(true);
+  // Deep links such as /create/#wifi or /create/#upi open the generator on that QR type.
+  var TYPES = /^(url|text|wifi|whatsapp|upi|phone|email|sms|contact|location|social|event)$/;
+  function typeFromHash() {
+    var t = (location.hash || '').slice(1).toLowerCase();
+    if (TYPES.test(t)) { setRadio('qr-type', t); return true; }
+    return false;
+  }
+  typeFromHash();
+  window.addEventListener('hashchange', function () { if (typeFromHash()) { showFields(); queueRender(); } });
   showFields();
   applyTemplate('classic');
   render();

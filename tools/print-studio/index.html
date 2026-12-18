@@ -31,6 +31,32 @@
 <script src="/assets/js/qr-core.js" defer></script>
 <script src="/assets/js/print-studio.js" defer></script>
 <script src="/assets/js/ads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://apnaqr.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://apnaqr.in/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "QR Print Studio",
+      "item": "https://apnaqr.in/tools/print-studio/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#studio">Skip to content</a>
@@ -42,11 +68,11 @@
       <span>Apna QR</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a href="/#create">QR generator</a>
+      <a href="/create/">QR generator</a>
       <a href="/scan/">Scan QR</a>
       <a href="/tools/">Tools</a>
       <a href="/guides/">Guides</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/about.html">About</a>
     </nav>
     <div class="nav__actions">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
@@ -64,6 +90,7 @@
 <main id="main">
   <section class="tool-hero" aria-labelledby="studio-title">
     <div class="container">
+      <nav class="breadcrumb tool-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><span aria-current="page">QR Print Studio</span></li></ol></nav>
       <div class="tool-hero__band grain" data-hero>
         <div class="hero__cursor" aria-hidden="true"></div>
         <p class="eyebrow">Shops · Warehouses · Events · Packaging</p>
@@ -136,6 +163,39 @@
         <li><b>Table stand</b> prints one code twice. Fold along the dotted line and stand it on a café or reception table. It reads the right way up from both sides.</li>
       </ul>
       <p>Always print at actual size (100%). Turn off “fit to page” in the print dialog, or the labels will not line up. See our <a href="/guides/qr-code-size-and-printing-guide/">QR code size and printing guide</a> for minimum sizes.</p>
+
+      <h2>Printer settings that matter</h2>
+      <ol>
+        <li>Choose <b>A4</b> paper in the print dialog, not Letter.</li>
+        <li>Set the scale to <b>100%</b> or <b>Actual size</b>. Turn off “Fit to page” or “Shrink to fit”.</li>
+        <li>Set margins to <b>None</b> or <b>Minimum</b> if your printer offers it, for label and sticker sheets.</li>
+        <li>Print one test page on plain paper first. Hold it against a label sheet up to the light to check that the codes line up with the labels.</li>
+      </ol>
+      <p>If the labels are slightly off on every sheet, check the scale and margin settings again. You can also download the PDF and print it from a PDF reader at actual size.</p>
+
+      <h2>Ideas by layout</h2>
+      <ul>
+        <li><b>Table stand:</b> menu, Wi-Fi or review codes on café and reception tables. See <a href="/guides/qr-code-menu-for-restaurants/">QR code menus for restaurants</a>.</li>
+        <li><b>Round stickers:</b> jar lids, product boxes and gift packs. See <a href="/guides/qr-codes-on-product-packaging/">QR codes for packaging</a>.</li>
+        <li><b>Labels:</b> stock, files, parcels and asset tags made with <a href="/tools/bulk-create/">Bulk create</a>.</li>
+        <li><b>A4 · 6 large:</b> notices, doors and shop windows, readable from further away.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Which label sheets fit the 21-per-sheet layout?</summary>
+          <p>A4 sheets with 3 columns and 7 rows of 63.5 × 38.1 mm labels, a very common size sold by many brands. Check the label size printed on the packet.</p>
+        </details>
+        <details>
+          <summary>Can I print different codes on one sheet?</summary>
+          <p>Yes. Add as many codes as you need, give each a caption and a number of copies, and the Studio fills the sheets in order.</p>
+        </details>
+        <details>
+          <summary>Will the codes still scan after cutting?</summary>
+          <p>Yes, as long as you cut along the cut lines. Each cell keeps a white border around the code.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -177,6 +237,7 @@
       <nav class="footer__col" aria-labelledby="f-create">
         <h2 id="f-create">Create</h2>
         <a href="/create/">QR generator</a>
+        <a href="/create/upi/">UPI QR generator</a>
         <a href="/tools/bulk-create/">Bulk create</a>
         <a href="/tools/business-kit/">Business QR Kit</a>
         <a href="/tools/">All free tools</a>
@@ -190,8 +251,9 @@
       <nav class="footer__col" aria-labelledby="f-learn">
         <h2 id="f-learn">Learn</h2>
         <a href="/guides/">All guides</a>
-        <a href="/guides/how-to-make-a-wifi-qr-code/">Wi-Fi QR codes</a>
-        <a href="/guides/is-it-safe-to-scan-upi-qr-codes/">Safe UPI scanning</a>
+        <a href="/guides/how-to-create-upi-qr-code-for-shop/">UPI QR for your shop</a>
+        <a href="/guides/qr-code-not-scanning/">QR code not scanning?</a>
+        <a href="/guides/qr-code-scams-and-safety-tips/">QR scams &amp; safety</a>
         <a href="/guides/qr-code-size-and-printing-guide/">Printing guide</a>
       </nav>
       <nav class="footer__col" aria-labelledby="f-company">
